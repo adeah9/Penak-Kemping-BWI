@@ -2,26 +2,15 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sewa alat camping dan outdoor di Banyuwangi. Tenda, carrier, sleeping bag, dan 150+ item tersedia.">
+<meta property="og:title" content="Penak Kemping BWI - Rental Alat Outdoor Banyuwangi">
+<meta property="og:description" content="Sewa alat camping & piknik di Banyuwangi. 150+ item, harga terjangkau.">
+<meta property="og:image" content="https://penakkempingg.vercel.app/icons/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Penak Kemping BWI">
+<meta property="og:locale" content="id_ID">
 <title>PenakKemping - Penak Kemping BWI</title><meta name="theme-color" content="#C8102E">
-<script>
-  // Early bridge to avoid stale inline handler errors during initial parse/load.
-  window.__pkbAdminLoginBridge = window.__pkbAdminLoginBridge || function () {
-    if (typeof window.submitAdminLogin === 'function') return window.submitAdminLogin();
-  };
-  window.loginAdminIn_ = window.loginAdminIn_ || window.__pkbAdminLoginBridge;
-  window.loginAdminIn = window.loginAdminIn || window.__pkbAdminLoginBridge;
-  window.loginAdmin = window.loginAdmin || window.__pkbAdminLoginBridge;
-  window.loginAdminin_ = window.loginAdminin_ || window.__pkbAdminLoginBridge;
-  window.loginAdminin = window.loginAdminin || window.__pkbAdminLoginBridge;
-  window.addEventListener('error', function (ev) {
-    var msg = String((ev && ev.message) || '');
-    if (msg.indexOf('loginAdminin_ is not defined') >= 0 || msg.indexOf('loginAdminIn_ is not defined') >= 0) {
-      if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
-      return window.__pkbAdminLoginBridge();
-    }
-  });
-</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PenakKemping">
@@ -185,6 +174,7 @@
       <div class="admin-head-actions">
         <button class="admin-btn" onclick="loadOrdersFromSheet()">Refresh</button>
         <button class="admin-btn" onclick="toggleAdminForm()">Input Manual</button>
+        <button class="admin-btn" onclick="toggleItemPanel()">Item</button>
         <button class="admin-btn pri" onclick="toggleStockPanel()">Stok Item</button>
       </div>
     </div>
@@ -316,6 +306,53 @@
             <tr><td colspan="3" class="admin-empty">Memuat data stok...</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <div class="admin-item-wrap" id="adminItemWrap">
+      <div class="admin-stock-head">Kelola Item</div>
+      <div class="admin-stock-tools">
+        <div class="admin-stock-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="adminItemSearch" class="cf-input" placeholder="Cari nama atau kategori..." oninput="filterAdminItems(this.value)">
+        </div>
+        <button class="admin-btn pri" onclick="openAdminItemForm()">Tambah Item</button>
+      </div>
+      <div class="admin-item-form" id="adminItemForm">
+        <input type="hidden" id="admItemId">
+        <div class="admin-form-grid">
+          <div class="cf-field">
+            <div class="cf-label">Nama Item</div>
+            <input type="text" class="cf-input" id="admItemNama" placeholder="Nama item">
+          </div>
+          <div class="cf-field">
+            <div class="cf-label">Kategori</div>
+            <input type="text" class="cf-input" id="admItemKategori" list="adminItemCategoryList" placeholder="Contoh: Tenda">
+            <datalist id="adminItemCategoryList"></datalist>
+          </div>
+          <div class="cf-field">
+            <div class="cf-label">Harga</div>
+            <input type="number" class="cf-input" id="admItemHarga" min="0" placeholder="15000">
+          </div>
+          <div class="cf-field">
+            <div class="cf-label">Jenis</div>
+            <select class="cf-input" id="admItemTipe">
+              <option value="satuan">Item Satuan</option>
+              <option value="paket">Paket</option>
+            </select>
+          </div>
+          <div class="cf-field cf-full">
+            <div class="cf-label">Deskripsi</div>
+            <textarea class="cf-input" id="admItemDeskripsi" rows="2" placeholder="Kapasitas, varian, atau isi paket"></textarea>
+          </div>
+        </div>
+        <div class="admin-item-form-actions">
+          <button class="admin-btn" onclick="closeAdminItemForm()">Batal</button>
+          <button class="admin-btn pri" onclick="saveAdminItem()">Simpan Item</button>
+        </div>
+      </div>
+      <div class="admin-item-groups" id="adminItemGroups">
+        <div class="admin-empty">Belum ada item.</div>
       </div>
     </div>
 
@@ -464,7 +501,7 @@
         <div class="rcpt-info-section">
           <div class="ris-label">Pemesan</div>
           <div class="ris-name" id="rcptNama">-</div>
-          <div class="ris-row"><i class="fab fa-whatsapp"></i><span id="rcptWA">-</span></div>
+          <div class="ris-row"><i class="fab fa-whatsapp"></i><span>No. WA: <strong id="rcptWA">-</strong></span></div>
           <div class="ris-row"><i class="fas fa-id-card"></i><span>Jaminan: <strong id="rcptJaminan">-</strong></span></div>
           <div class="ris-row"><i class="fas fa-note-sticky"></i><span>Catatan: <strong id="rcptCatatan">-</strong></span></div>
           <div class="ris-row"><i class="fas fa-location-dot"></i><span>Banyuwangi, Jawa Timur</span></div>
@@ -514,48 +551,17 @@
       </div>
       <div class="cf-field">
         <div class="cf-label">Password</div>
-        <input type="password" class="cf-input" id="adminPassword" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')__pkbAdminLoginBridge()">
+        <input type="password" class="cf-input" id="adminPassword" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')submitAdminLogin()">
       </div>
     </div>
     <div class="modal-actions">
       <button class="btn-act btn-close" onclick="closeAdminLoginModal()"><i class="fas fa-times"></i> Tutup</button>
-      <button class="btn-act btn-print-act" onclick="__pkbAdminLoginBridge()"><i class="fas fa-right-to-bracket"></i> Login</button>
+      <button class="btn-act btn-print-act" onclick="submitAdminLogin()"><i class="fas fa-right-to-bracket"></i> Login</button>
     </div>
   </div>
 </div>
 <div class="toast" id="toast"><i class="fas fa-circle-check"></i><span id="toastMsg">-</span></div>
 
-<script>
-  // Fallback handler for cached onclick references from older HTML/JS versions.
-  window.__pkbAdminLoginBridge = window.__pkbAdminLoginBridge || function () {
-    if (typeof window.submitAdminLogin === 'function') return window.submitAdminLogin();
-    if (typeof window.toast === 'function') window.toast('Script admin belum termuat. Refresh dulu (Ctrl+F5).');
-  };
-  window.loginAdminIn_ = window.loginAdminIn_ || window.__pkbAdminLoginBridge;
-  window.loginAdminIn = window.loginAdminIn || window.__pkbAdminLoginBridge;
-  window.loginAdmin = window.loginAdmin || window.__pkbAdminLoginBridge;
-  window.loginAdminin_ = window.loginAdminin_ || window.__pkbAdminLoginBridge;
-  window.loginAdminin = window.loginAdminin || window.__pkbAdminLoginBridge;
-  // Force-bind login actions to prevent stale inline handler names from cache.
-  (function () {
-    var loginBtn = document.querySelector('#modalAdminLogin .btn-print-act');
-    if (loginBtn) {
-      loginBtn.onclick = function (ev) {
-        if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
-        return window.__pkbAdminLoginBridge();
-      };
-    }
-    var passInput = document.getElementById('adminPassword');
-    if (passInput) {
-      passInput.onkeydown = function (ev) {
-        if (ev && ev.key === 'Enter') {
-          if (typeof ev.preventDefault === 'function') ev.preventDefault();
-          return window.__pkbAdminLoginBridge();
-        }
-      };
-    }
-  })();
-</script>
 <script src="script.js"></script>
 <script src="admin.js"></script>
 </body>

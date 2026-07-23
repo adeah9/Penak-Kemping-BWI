@@ -104,6 +104,7 @@ function handleRequest_(e) {
         result = logoutAdmin_((e.parameter && e.parameter.token) || '');
         break;
       case 'list':
+        requireAuth_(e);
         result = listOrders_();
         break;
       case 'create':
@@ -124,6 +125,7 @@ function handleRequest_(e) {
         result = deleteOrder_(deleteId);
         break;
       case 'stocklist':
+        requireAuth_(e);
         result = listStocks_();
         break;
       case 'stockupdate':

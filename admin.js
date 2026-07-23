@@ -6,6 +6,7 @@ let adminFilterDraft = {mode:'all',date:'',month:'',keyword:''};
 let adminStockSnapshot = {};
 let pendingStockChanges = {};
 let stockSearchKeyword = '';
+let adminItemSearchKeyword = '';
 let adminStatusPending = new Set();
 let adminSearchDebounceTimer = null;
 const DEBUG_LOGIN_FLOW = (location.hostname==='127.0.0.1' || location.hostname==='localhost' || location.hostname==='::1');
@@ -145,16 +146,6 @@ async function submitAdminLogin(){
   }
 }
 window.submitAdminLogin = submitAdminLogin;
-// Backward compatibility for cached HTML/JS that still calls old login handler names.
-function registerLegacyLoginAliases(){
-  const bridge=()=>submitAdminLogin();
-  window.loginAdminIn_ = bridge;
-  window.loginAdminIn = bridge;
-  window.loginAdmin = bridge;
-  window.loginAdminin_ = bridge;
-  window.loginAdminin = bridge;
-}
-registerLegacyLoginAliases();
 function resetAdminForm(){
   const today=toISODate(new Date());
   document.getElementById('admNama').value='';
@@ -743,7 +734,8 @@ async function loadOrdersFromSheet(){
   setAdminMeta('Memuat data order terbaru...');
   renderAdminOrdersLoading();
   try{
-    const resp=await jsonpRequest({action:'list'});
+    const token=getAdminTokenRequired();
+    const resp=await jsonpRequest({action:'list',token});
     const rows=(resp.data||[]).map(normalizeOrderRow);
     ordersCache=rows;
     adminOrdersAll=rows;
@@ -932,6 +924,8 @@ function toggleStockPanel(){
   if(!panel)return;
   const show=panel.style.display!=='block';
   panel.style.display=show?'block':'none';
+  const itemPanel=document.getElementById('adminItemWrap');
+  if(show && itemPanel)itemPanel.style.display='none';
   if(show){
     loadStockMapFromServer();
   }else{
@@ -940,10 +934,144 @@ function toggleStockPanel(){
   }
 }
 
+function toggleItemPanel(){
+  if(!isAdminLoggedIn()){toast('Login admin dulu');return}
+  const panel=document.getElementById('adminItemWrap');
+  if(!panel)return;
+  const show=panel.style.display!=='block';
+  panel.style.display=show?'block':'none';
+  const stockPanel=document.getElementById('adminStockWrap');
+  if(show && stockPanel)stockPanel.style.display='none';
+  if(show){
+    populateAdminItemCategories();
+    renderAdminItemManager();
+  }else{
+    closeAdminItemForm();
+  }
+}
+
+function populateAdminItemCategories(){
+  const list=document.getElementById('adminItemCategoryList');
+  if(!list || typeof getItemCategories!=='function')return;
+  list.innerHTML=getItemCategories()
+    .map(cat=>`<option value="${escapeHtml(cat)}"></option>`)
+    .join('');
+}
+
+function openAdminItemForm(itemId){
+  const form=document.getElementById('adminItemForm');
+  if(!form)return;
+  const items=typeof getManagedItems==='function' ? getManagedItems() : [];
+  const item=itemId ? items.find(i=>i.id===itemId) : null;
+  document.getElementById('admItemId').value=item ? item.id : '';
+  document.getElementById('admItemNama').value=item ? item.name : '';
+  document.getElementById('admItemKategori').value=item ? item.cat : '';
+  document.getElementById('admItemHarga').value=item ? item.price : '';
+  document.getElementById('admItemTipe').value=item ? item.type : 'satuan';
+  document.getElementById('admItemDeskripsi').value=item ? (item.desc||'') : '';
+  populateAdminItemCategories();
+  form.style.display='block';
+  document.getElementById('admItemNama').focus();
+}
+
+function closeAdminItemForm(){
+  const form=document.getElementById('adminItemForm');
+  if(!form)return;
+  form.style.display='none';
+  ['admItemId','admItemNama','admItemKategori','admItemHarga','admItemDeskripsi'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.value='';
+  });
+  const type=document.getElementById('admItemTipe');
+  if(type)type.value='satuan';
+}
+
+function saveAdminItem(){
+  if(!isAdminLoggedIn()){toast('Login admin dulu');return}
+  if(typeof getManagedItems!=='function' || typeof saveManagedItems!=='function'){
+    toast('Data item belum siap');
+    return;
+  }
+  const idRaw=(document.getElementById('admItemId').value||'').trim();
+  const name=(document.getElementById('admItemNama').value||'').trim();
+  const cat=(document.getElementById('admItemKategori').value||'').trim();
+  const price=Number(document.getElementById('admItemHarga').value||0);
+  const type=(document.getElementById('admItemTipe').value||'satuan').trim();
+  const desc=(document.getElementById('admItemDeskripsi').value||'').trim();
+  if(!name){toast('Nama item wajib diisi');return}
+  if(!cat){toast('Kategori wajib diisi');return}
+  if(!Number.isFinite(price) || price<0){toast('Harga item tidak valid');return}
+  const items=getManagedItems();
+  const id=idRaw || `adm_${type}_${Date.now().toString(36)}`;
+  const next={id,name,cat,price,desc,type};
+  const idx=items.findIndex(item=>item.id===id);
+  if(idx>=0)items[idx]=next;
+  else items.push(next);
+  saveManagedItems(items);
+  closeAdminItemForm();
+  toast(idx>=0?'Item diperbarui':'Item baru ditambahkan');
+}
+
+function filterAdminItems(keyword){
+  adminItemSearchKeyword=String(keyword||'');
+  renderAdminItemManager();
+}
+
+function renderAdminItemManager(){
+  const wrap=document.getElementById('adminItemGroups');
+  if(!wrap || typeof getManagedItems!=='function')return;
+  populateAdminItemCategories();
+  const keyword=adminItemSearchKeyword.toLowerCase().trim();
+  let items=getManagedItems();
+  if(keyword){
+    items=items.filter(item=>
+      String(item.name||'').toLowerCase().includes(keyword)
+      || String(item.cat||'').toLowerCase().includes(keyword)
+      || String(item.desc||'').toLowerCase().includes(keyword)
+    );
+  }
+  items=items.sort((a,b)=>{
+    const catCompare=String(a.cat||'').localeCompare(String(b.cat||''),'id',{sensitivity:'base'});
+    if(catCompare!==0)return catCompare;
+    return String(a.name||'').localeCompare(String(b.name||''),'id',{sensitivity:'base'});
+  });
+  if(!items.length){
+    wrap.innerHTML='<div class="admin-empty">Item tidak ditemukan.</div>';
+    return;
+  }
+  const groups=new Map();
+  items.forEach(item=>{
+    if(!groups.has(item.cat))groups.set(item.cat,[]);
+    groups.get(item.cat).push(item);
+  });
+  wrap.innerHTML=[...groups.entries()].map(([cat,groupItems])=>`
+    <section class="admin-item-group">
+      <div class="admin-item-group-head">
+        <span>${escapeHtml(cat)}</span>
+        <small>${groupItems.length} item</small>
+      </div>
+      <div class="admin-item-list">
+        ${groupItems.map(item=>`
+          <div class="admin-item-row">
+            <div class="admin-item-main">
+              <div class="admin-item-name">${escapeHtml(item.name)}</div>
+              <div class="admin-item-desc">${escapeHtml(item.desc||'-')}</div>
+            </div>
+            <div class="admin-item-price">${fmt(Number(item.price)||0)}</div>
+            <span class="admin-item-type">${item.type==='paket'?'Paket':'Satuan'}</span>
+            <button class="admin-mini-btn" onclick="openAdminItemForm('${escapeHtml(item.id)}')">Edit</button>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  `).join('');
+}
+
 async function loadStockMapFromServer(){
   if(!isGasConfigured())return;
   try{
-    const resp=await jsonpRequest({action:'stockList'});
+    const token=getAdminTokenRequired();
+    const resp=await jsonpRequest({action:'stockList',token});
     ensureApiSuccess(resp,'Gagal memuat data stok.');
     const map=(resp && resp.data) ? resp.data : {};
     adminStockSnapshot={...map};

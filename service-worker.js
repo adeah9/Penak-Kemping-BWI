@@ -1,4 +1,4 @@
-const SW_VERSION = 'pkb-admin-v2';
+const SW_VERSION = 'pkb-admin-v3';
 const STATIC_CACHE = `static-${SW_VERSION}`;
 
 const STATIC_ASSETS = [

@@ -92,14 +92,14 @@ const ITEMS_SATUAN = [
   {id:'i082',name:'Broadstone Low',price:15000,cat:'Sepatu Gunung',desc:''},
   {id:'i083',name:'Leisure High',price:15000,cat:'Sepatu Gunung',desc:''},
 
-  {id:'i084',name:'Trekking Pole Lipat',price:5000,cat:'Aksesoris Pendakian',desc:''},
-  {id:'i085',name:'Trekking Pole Seekday Yellow',price:15000,cat:'Aksesoris Pendakian',desc:''},
-  {id:'i086',name:'Trekking Pole Jepit',price:10000,cat:'Aksesoris Pendakian',desc:''},
-  {id:'i087',name:'Trekking Pole Forclaz',price:10000,cat:'Aksesoris Pendakian',desc:''},
-  {id:'i088',name:'Headlamp Pendakian',price:5000,cat:'Aksesoris Pendakian',desc:''},
-  {id:'i089',name:'Kacamata Hiking',price:5000,cat:'Aksesoris Pendakian',desc:''},
-  {id:'i090',name:'Sarung Tangan Polar',price:5000,cat:'Aksesoris Pendakian',desc:''},
-  {id:'i091',name:'Masker Gas Respirator',price:10000,cat:'Aksesoris Pendakian',desc:''},
+  {id:'i084',name:'Trekking Pole Lipat',price:5000,cat:'Aksesoris',desc:''},
+  {id:'i085',name:'Trekking Pole Seekday Yellow',price:15000,cat:'Aksesoris',desc:''},
+  {id:'i086',name:'Trekking Pole Jepit',price:10000,cat:'Aksesoris',desc:''},
+  {id:'i087',name:'Trekking Pole Forclaz',price:10000,cat:'Aksesoris',desc:''},
+  {id:'i088',name:'Headlamp Pendakian',price:5000,cat:'Aksesoris',desc:''},
+  {id:'i089',name:'Kacamata Hiking',price:5000,cat:'Aksesoris',desc:''},
+  {id:'i090',name:'Sarung Tangan Polar',price:5000,cat:'Aksesoris',desc:''},
+  {id:'i091',name:'Masker Gas Respirator',price:10000,cat:'Aksesoris',desc:''},
 
   {id:'i092',name:'Sleeping Bag',price:10000,cat:'Perlengkapan Camping',desc:''},
   {id:'i093',name:'Matras Foam',price:10000,cat:'Perlengkapan Camping',desc:''},
@@ -130,9 +130,9 @@ const ITEMS_SATUAN = [
   {id:'i117',name:'Mangkok Sambal',price:2000,cat:'Peralatan Masak',desc:''},
   {id:'i118',name:'Water Tank 5L',price:5000,cat:'Peralatan Masak',desc:''},
   {id:'i119',name:'Torch Gas',price:5000,cat:'Peralatan Masak',desc:''},
-  {id:'i120',name:'Tripod HP / Kamera',price:10000,cat:'Peralatan Masak',desc:''},
-  {id:'i121',name:'Tripod Mini',price:5000,cat:'Peralatan Masak',desc:''},
-  {id:'i122',name:'Lensa Apexel + Tripod',price:15000,cat:'Peralatan Masak',desc:''},
+  {id:'i120',name:'Tripod HP / Kamera',price:10000,cat:'Aksesoris',desc:''},
+  {id:'i121',name:'Tripod Mini',price:5000,cat:'Aksesoris',desc:''},
+  {id:'i122',name:'Lensa Apexel + Tripod',price:15000,cat:'Aksesoris',desc:''},
   {id:'i123',name:'Sumpit Aluminium',price:2000,cat:'Peralatan Masak',desc:''},
   {id:'i124',name:'Kuas Grill',price:2000,cat:'Peralatan Masak',desc:''},
   {id:'i125',name:'Sendok Pisau 3in1',price:3000,cat:'Peralatan Masak',desc:''},
@@ -210,8 +210,69 @@ const ITEMS_PAKET = [
 const ITEMS_PIKNIK = ITEMS_PAKET
   .filter(item => item.cat === 'Paket Piknik')
   .map(item => ({...item,id:`k_${item.id}`}));
+const MANAGED_ITEMS_KEY = 'pkb_managed_items_v1';
+const PACKAGE_CATEGORY_SET = new Set(['Paket Kemping','Paket Ijen','Paket Tektok','Paket Masak / Grill','Paket Kursi & Meja','Paket Piknik']);
+function normalizeManagedItem(item){
+  const id=String(item && item.id || '').trim();
+  const name=String(item && item.name || '').trim();
+  const cat=String(item && item.cat || '').trim();
+  const price=Math.max(0,Number(item && item.price || 0));
+  const desc=String(item && item.desc || '').trim();
+  const type=String(item && item.type || '').toLowerCase()==='paket' || PACKAGE_CATEGORY_SET.has(cat) ? 'paket' : 'satuan';
+  if(!id || !name || !cat)return null;
+  return {id,name,price,cat,desc,type};
+}
+function getManagedItems(){
+  const items=[
+    ...ITEMS_SATUAN.map(item=>({...item,type:'satuan'})),
+    ...ITEMS_PAKET.map(item=>({...item,type:'paket'}))
+  ];
+  const seen=new Set();
+  return items
+    .map(normalizeManagedItem)
+    .filter(item=>{
+      if(!item || seen.has(item.id))return false;
+      seen.add(item.id);
+      return true;
+    });
+}
+function syncManagedItemsToRuntime(items){
+  const normalized=(Array.isArray(items)?items:[]).map(normalizeManagedItem).filter(Boolean);
+  ITEMS_SATUAN.length=0;
+  ITEMS_PAKET.length=0;
+  normalized.forEach(item=>{
+    const target=item.type==='paket' ? ITEMS_PAKET : ITEMS_SATUAN;
+    target.push({id:item.id,name:item.name,price:item.price,cat:item.cat,desc:item.desc});
+  });
+}
+function saveManagedItems(items){
+  const normalized=(Array.isArray(items)?items:[]).map(normalizeManagedItem).filter(Boolean);
+  localStorage.setItem(MANAGED_ITEMS_KEY,JSON.stringify(normalized));
+  syncManagedItemsToRuntime(normalized);
+  const availableCats=new Set(getManagedItems().map(item=>item.cat));
+  if(activecat!=='Semua' && !availableCats.has(activecat))activecat='Semua';
+  catalogFirstPaintDone=true;
+  renderTab();
+  requestCartUiRefresh();
+  if(typeof renderStockRows==='function')renderStockRows(adminStockSnapshot||itemStockMap);
+  if(typeof renderAdminItemManager==='function')renderAdminItemManager();
+}
+function loadManagedItemsFromStorage(){
+  try{
+    const raw=localStorage.getItem(MANAGED_ITEMS_KEY);
+    if(!raw)return;
+    const parsed=JSON.parse(raw);
+    if(Array.isArray(parsed) && parsed.length){
+      syncManagedItemsToRuntime(parsed);
+    }
+  }catch(_err){}
+}
+function getItemCategories(){
+  return [...new Set(getManagedItems().map(item=>item.cat).filter(Boolean))]
+    .sort((a,b)=>a.localeCompare(b,'id',{sensitivity:'base'}));
+}
 // --- CONSOLIDATED CATALOG FOR DAFTAR HARGA ---
-const KATALOG_SECTIONS = (() => {
+function buildKatalogSections(){
   const sections = [];
   const catOrder = [
     'Tenda',
@@ -222,7 +283,7 @@ const KATALOG_SECTIONS = (() => {
     'Celana',
     'Topi / Kupluk',
     'Sepatu Gunung',
-    'Aksesoris Pendakian',
+    'Aksesoris',
     'Perlengkapan Camping',
     'Peralatan Masak',
     'Piknik'
@@ -245,7 +306,7 @@ const KATALOG_SECTIONS = (() => {
     }
   });
   return sections;
-})();
+}
 
 // --- STATE ---
 let activeTab = 'catalog';
@@ -275,7 +336,6 @@ function normalizeGasEndpointUrl(url){
   return raw;
 }
 // Bisa dioverride sementara via:
- localStorage.setItem('PKB_GAS_WEB_APP_URL', 'https://script.google.com/macros/s/AKfycbyjDeT6Oz3IOogzU6mbiojZX7YIOiTGdqQsE_hfrakzdwCRkRJ0UgK_JyTavuhE3ins/exec')
 const GAS_WEB_APP_URL_OVERRIDE_RAW = localStorage.getItem(GAS_WEB_APP_URL_KEY)||'';
 const GAS_WEB_APP_URL_OVERRIDE = normalizeGasEndpointUrl(GAS_WEB_APP_URL_OVERRIDE_RAW);
 if(GAS_WEB_APP_URL_OVERRIDE_RAW && !GAS_WEB_APP_URL_OVERRIDE){
@@ -635,6 +695,7 @@ window.onload = function(){
   bindMobileSheetViewportSync();
   const hdrWa=document.querySelector('.hdr-wa');
   if(hdrWa)hdrWa.href='https://www.instagram.com/penakkemping/';
+  loadManagedItemsFromStorage();
   resetOrderInputsOnReload();
   generateOrderNum();
   hitungKembali();
@@ -708,7 +769,7 @@ function renderKatalog(){
       <p>Semua harga dalam Rupiah per hari - WA: ${WA_NUMBER_DISPLAY} - Perum GGM EF 19, Banyuwangi</p>
     </div>
   `;
-  KATALOG_SECTIONS.forEach(sec => {
+  buildKatalogSections().forEach(sec => {
     html += `<div class="katalog-section"><div class="katalog-section-title">${sec.title}</div>`;
     html += `<table class="katalog-table">`;
     sec.items.forEach((item,i) => {

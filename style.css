@@ -85,6 +85,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backd
 .tab-btn:hover:not(.active){color:var(--ink-2)}
 .tab-btn-katalog{margin-left:0;margin-right:8px;margin-bottom:0!important;padding:9px 15px!important;border:1px solid var(--red)!important;border-bottom:1px solid var(--red)!important;border-radius:10px!important;background:var(--red)!important;color:#fff!important;letter-spacing:0.06em;font-weight:800;box-shadow:0 6px 18px rgba(200,16,46,0.20)}
 .tab-btn-katalog:hover{border-color:var(--red-d)!important;background:var(--red-d)!important;color:#fff!important;box-shadow:0 10px 24px rgba(200,16,46,0.24)}
+.catalog-pdf-icon{font-size:10px;margin-right:6px}
 .sub-tab-nav{margin-top:-14px;margin-bottom:18px;gap:2px}
 .sub-tab-nav .tab-btn{padding-top:9px;padding-bottom:9px}
 
@@ -325,6 +326,16 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backd
 #btnPrintAct{display:none}
 .btn-wa-act{border:1px solid #25D366;background:#25D366;color:white}
 .btn-wa-act:hover{background:#1db955}
+.btn-pesan-act{border:1px solid var(--red);background:var(--red);color:white}
+.btn-pesan-act:hover{background:var(--red-d);box-shadow:var(--sh-red)}
+.btn-pesan-act:disabled{opacity:.7;cursor:not-allowed;box-shadow:none}
+.customer-confirm-hint{font-size:10.5px;color:var(--ink-3);line-height:1.45;margin-top:9px}
+.customer-success-body{padding:28px 28px 22px;text-align:center}
+.customer-success-icon{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#eaf8ef;color:#16813a;font-size:20px}
+.customer-success-title{font-size:20px;font-weight:800;color:var(--ink)}
+.customer-success-subtitle{margin-top:6px;font-size:11px;line-height:1.45;color:var(--ink-3)}
+.customer-success-code{display:inline-flex;margin-top:14px;padding:7px 11px;border-radius:99px;background:var(--red-mist);color:var(--red);font-size:11px;font-weight:800}
+.customer-success-detail{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);text-align:left;font-size:11px;line-height:1.55;color:var(--ink-2);white-space:pre-line}
 .btn-db-act{width:100%;padding:10px;border:1px solid var(--red-pale);background:var(--red-mist);color:var(--red);border-radius:var(--r);font-family:var(--fb);font-size:11.5px;font-weight:700;letter-spacing:0.03em;cursor:pointer;transition:var(--t);display:none;align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
 .btn-db-act:hover{border-color:var(--red);background:var(--red);color:white;box-shadow:var(--sh-red)}
 .btn-db-act:disabled{opacity:0.7;cursor:not-allowed;box-shadow:none}
@@ -369,8 +380,9 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backd
 .admin-recap-chip strong{font-size:10px;font-weight:800;color:var(--ink-2)}
 .admin-btn{padding:8px 12px;border:1px solid var(--line);background:var(--white);border-radius:var(--r-sm);font-size:11px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:var(--t);min-height:38px}
 .admin-btn:hover{background:var(--line-l)}
-.admin-btn.pri{border-color:var(--red);background:var(--red);color:white}
-.admin-btn.pri:hover{background:var(--red-d)}
+.admin-btn.pri,.admin-btn.active{border-color:var(--red);background:var(--red);color:white}
+.admin-btn.pri:hover,.admin-btn.active:hover{background:var(--red-d)}
+.admin-orders-section{display:block}
 .admin-form-wrap{padding:16px 16px;border-bottom:1px solid var(--line-l);display:none}
 .admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .admin-form-grid .cf-full{grid-column:1/-1}
@@ -416,6 +428,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backd
 .admin-row-actions{display:flex;gap:6px}
 .admin-mini-btn{padding:6px 8px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--white);font-size:11px;font-weight:700;cursor:pointer;min-height:34px}
 .admin-mini-btn.danger{border-color:#ffd6de;color:var(--red);background:#fff5f7}
+.admin-mini-btn.icon{width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);background:#fff}
+.admin-mini-btn.icon:hover{border-color:var(--red-pale);color:var(--red);background:var(--red-mist)}
 .admin-code-pill{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:var(--red-mist);border:1px solid var(--red-pale);color:var(--red);font-size:10.5px;font-weight:800;white-space:nowrap}
 .admin-empty{padding:16px;color:var(--ink-4);font-size:12px;text-align:center}
 .admin-mobile-list{display:none}
@@ -593,6 +607,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backd
   .cs-close{top:calc(2px + var(--pkb-vv-top));right:10px}
   .cs-form,.cs-body,.cs-footer{padding-left:14px;padding-right:14px}
   .modal-actions{padding:9px 16px 12px;gap:5px}
+  .modal-actions .btn-pesan-act,.modal-actions .btn-wa-act{min-height:38px}
+  .customer-success-body{padding:24px 18px 18px}
   .btn-act{flex:1;justify-content:center;font-size:11px;padding:10px 9px;min-height:40px}
   .rcpt-body{padding:16px}
   .rcpt-hdr{padding:20px 16px 16px}

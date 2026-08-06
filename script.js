@@ -327,7 +327,7 @@ let lastCartRenderHash = '';
 let catalogFirstPaintDone = false;
 
 const GAS_WEB_APP_URL_KEY = 'PKB_GAS_WEB_APP_URL';
-const GAS_WEB_APP_URL_DEFAULT = '';
+const GAS_WEB_APP_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbx3zlkYJ8hA22nhcLC_PSRWN1SlRgTk_7K_MTYSGH_0UQVB_X6Cago7CxxlMcqeURNQ/exec';
 function normalizeGasEndpointUrl(url){
   const raw=String(url||'').trim();
   if(!raw)return'';
@@ -1319,7 +1319,7 @@ function kirimWA(){
   window.open(`https://wa.me/${WA_NUMBER_INTERNATIONAL}?text=${encodeURIComponent(t)}`,'_blank');
 }
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutupModal();closeCartSheet();closeAdminLoginModal()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutupModal();closeCartSheet();closeAdminLoginModal();if(typeof tutupKonfirmasiPesan==='function')tutupKonfirmasiPesan();if(typeof tutupOrderSuccess==='function')tutupOrderSuccess()}});
 window.addEventListener('resize',()=>{
   queueSyncMobileSheetViewport(0);
   queueSyncMobileSheetViewport(120);

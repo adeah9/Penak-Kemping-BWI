@@ -55,6 +55,7 @@ const ADMIN_PASSWORD_PROP = 'ADMIN_PASSWORD';
 const ADMIN_TOKEN_PROP = 'ADMIN_TOKEN';
 const ADMIN_TOKEN_EXP_PROP = 'ADMIN_TOKEN_EXPIRES_AT';
 const ADMIN_TOKEN_TTL_SEC = 12 * 60 * 60;
+const CUSTOMER_ORDER_PASSWORD = 'penakpole';
 const DEBUG_LOG = false;
 const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const MONTH_TOKEN_MAP = {
@@ -111,6 +112,9 @@ function handleRequest_(e) {
         requireAuth_(e);
         result = createOrUpsertOrder_(readPayload_(e));
         break;
+      case 'customercreate':
+        result = createCustomerOrder_(e);
+        break;
       case 'update':
         requireAuth_(e);
         var updateId = (e.parameter && (e.parameter.id || e.parameter.noPesanan)) || '';
@@ -137,7 +141,7 @@ function handleRequest_(e) {
         );
         break;
       default:
-        result = { success: false, message: 'Unknown action. Gunakan: login/logout/list/create/update/delete/stockList/stockUpdate.' };
+        result = { success: false, message: 'Unknown action. Gunakan: login/logout/list/create/customercreate/update/delete/stockList/stockUpdate.' };
     }
     return output_(result, callback);
   } catch (err) {
@@ -429,6 +433,12 @@ function requireAuth_(e) {
     throw new Error('Token admin tidak valid atau sudah expired. Silakan login ulang.');
   }
   return token;
+}
+
+function createCustomerOrder_(e) {
+  var password = String((e && e.parameter && (e.parameter.orderPassword || e.parameter.password)) || '').trim();
+  if (password !== CUSTOMER_ORDER_PASSWORD) throw new Error('Password pesanan salah.');
+  return createOrUpsertOrder_(readPayload_(e));
 }
 
 function logoutAdmin_(token) {

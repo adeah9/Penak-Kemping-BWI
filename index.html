@@ -58,7 +58,7 @@
 
 <div class="wrap">
   <div class="tab-nav">
-    <button type="button" class="tab-btn tab-btn-katalog active" id="btnMainKatalog" onclick="window.open('KATALOG.pdf','_blank','noopener')"><i class="fas fa-file-pdf" style="font-size:10px;margin-right:6px"></i>Katalog</button>
+    <button type="button" class="tab-btn tab-btn-katalog active" id="btnMainKatalog" onclick="window.open('KATALOG.pdf','_blank','noopener')"><i class="fa-solid fa-file-pdf catalog-pdf-icon" aria-hidden="true"></i>Katalog</button>
     <button class="tab-btn active" data-tab="catalog" onclick="switchTab('catalog',this)">Item Satuan</button>
     <button class="tab-btn" data-tab="package" onclick="switchTab('package',this)">Paket</button>
   </div>
@@ -173,12 +173,14 @@
       </div>
       <div class="admin-head-actions">
         <button class="admin-btn" onclick="loadOrdersFromSheet()">Refresh</button>
-        <button class="admin-btn" onclick="toggleAdminForm()">Input Manual</button>
-        <button class="admin-btn" onclick="toggleItemPanel()">Item</button>
-        <button class="admin-btn pri" onclick="toggleStockPanel()">Stok Item</button>
+        <button class="admin-btn active" id="btnAdminOrders" onclick="setAdminSection('orders')">Pesanan</button>
+        <button class="admin-btn" id="btnAdminManual" onclick="toggleAdminForm()">Input Manual</button>
+        <button class="admin-btn" id="btnAdminItems" onclick="toggleItemPanel()">Item</button>
+        <button class="admin-btn" id="btnAdminStock" onclick="toggleStockPanel()">Stok Item</button>
       </div>
     </div>
-    <div class="admin-filter-row">
+    <div class="admin-orders-section" id="adminOrdersSection">
+      <div class="admin-filter-row">
       <div class="admin-filter-item">
         <div class="cf-label">Mode Filter</div>
         <select class="cf-input" id="adminFilterMode" onchange="setAdminFilterMode(this.value)">
@@ -202,8 +204,8 @@
       <div class="admin-filter-btns">
         <button class="admin-btn" onclick="resetAdminFilters()">Reset Filter</button>
       </div>
-    </div>
-    <div class="admin-recap">
+      </div>
+      <div class="admin-recap">
       <div class="admin-recap-card">
         <div class="admin-recap-label" id="recapOrderLabel">Order Hari Ini</div>
         <div class="admin-recap-value" id="recapOrderToday">0</div>
@@ -220,8 +222,9 @@
         <div class="admin-recap-label">Order Selesai</div>
         <div class="admin-recap-value" id="recapOrderDone">0</div>
       </div>
-    </div>
+      </div>
 
+    </div>
     <div class="admin-form-wrap" id="adminFormWrap">
       <div class="admin-form-grid">
         <div class="cf-field">
@@ -356,6 +359,7 @@
       </div>
     </div>
 
+    <div class="admin-orders-section" id="adminOrdersListSection">
     <div class="admin-table-wrap">
       <table class="admin-table">
         <thead>
@@ -377,6 +381,7 @@
       </table>
     </div>
     <div class="admin-mobile-list" id="adminOrdersMobile"></div>
+    </div>
   </div>
 </div>
 
@@ -536,7 +541,40 @@
     <div class="modal-actions">
       <button class="btn-act btn-close" onclick="tutupModal()"><i class="fas fa-times"></i> Tutup</button>
       <button class="btn-act btn-print-act" id="btnPrintAct" onclick="window.print()"><i class="fas fa-print"></i> Cetak</button>
+      <button class="btn-act btn-pesan-act" id="btnPesanCustomer" onclick="bukaKonfirmasiPesan()"><i class="fas fa-paper-plane"></i> Pesan</button>
       <button class="btn-act btn-wa-act" onclick="kirimWA()"><i class="fab fa-whatsapp"></i> Kirim WA</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-ov" id="modalKonfirmasiPesan">
+  <div class="modal customer-confirm-modal" style="max-width:420px">
+    <div class="admin-modal-body">
+      <div class="admin-login-title">Konfirmasi Pesanan</div>
+      <div class="cf-field">
+        <div class="cf-label">Password Pesanan</div>
+        <input type="password" class="cf-input" id="customerOrderPassword" placeholder="Masukkan password" autocomplete="off" onkeydown="if(event.key==='Enter')konfirmasiPesanCustomer()">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-act btn-close" onclick="tutupKonfirmasiPesan()"><i class="fas fa-times"></i> Batal</button>
+      <button class="btn-act btn-pesan-act" id="btnConfirmCustomerOrder" onclick="konfirmasiPesanCustomer()"><i class="fas fa-paper-plane"></i> Pesan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-ov" id="modalOrderSuccess">
+  <div class="modal customer-success-modal" style="max-width:460px">
+    <div class="customer-success-body">
+      <div class="customer-success-icon"><i class="fas fa-check"></i></div>
+      <div class="customer-success-title">Pesanan Berhasil</div>
+      <div class="customer-success-subtitle">Pesanan sudah tersimpan dan menunggu konfirmasi admin.</div>
+      <div class="customer-success-code" id="customerSuccessCode">Kode Pesanan: -</div>
+      <div class="customer-success-detail" id="customerSuccessDetail"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-act btn-close" onclick="tutupOrderSuccess()"><i class="fas fa-times"></i> Tutup</button>
+      <button class="btn-act btn-wa-act" onclick="kirimWA();tutupOrderSuccess()"><i class="fab fa-whatsapp"></i> Kirim WA</button>
     </div>
   </div>
 </div>

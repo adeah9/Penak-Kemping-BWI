@@ -9,6 +9,7 @@ let stockSearchKeyword = '';
 let adminItemSearchKeyword = '';
 let adminStatusPending = new Set();
 let adminSearchDebounceTimer = null;
+let adminActiveSection = 'orders';
 const DEBUG_LOGIN_FLOW = (location.hostname==='127.0.0.1' || location.hostname==='localhost' || location.hostname==='::1');
 
 function debugLoginLog(step, data){
@@ -69,6 +70,11 @@ function updateInvoiceDbButton(){
       btn.innerHTML='<i class="fas fa-database"></i> Masuk Database';
     }
   });
+  const customerBtn=document.getElementById('btnPesanCustomer');
+  if(customerBtn){
+    customerBtn.style.display=loggedIn?'none':'inline-flex';
+    customerBtn.disabled=false;
+  }
   const mobileOrderBtn=document.getElementById('btnOrderM');
   if(mobileOrderBtn){
     mobileOrderBtn.classList.toggle('btn-order-full',!loggedIn);
@@ -78,6 +84,114 @@ function showAdminPanel(show){
   const panel=document.getElementById('adminPanel');
   if(!panel)return;
   panel.classList.toggle('show',!!show);
+  if(show)setAdminSection('orders');
+}
+let isCustomerOrderSubmitting=false;
+function bukaKonfirmasiPesan(){
+  if(isAdminLoggedIn())return;
+  if(!lastInvoicePayload)lastInvoicePayload=buildCurrentOrderPayload();
+  const modal=document.getElementById('modalKonfirmasiPesan');
+  const input=document.getElementById('customerOrderPassword');
+  if(!modal)return;
+  if(input)input.value='';
+  modal.classList.add('show');
+  setTimeout(()=>{if(input)input.focus()},80);
+}
+function tutupKonfirmasiPesan(){
+  const modal=document.getElementById('modalKonfirmasiPesan');
+  if(modal)modal.classList.remove('show');
+}
+function tutupOrderSuccess(){
+  const modal=document.getElementById('modalOrderSuccess');
+  if(modal)modal.classList.remove('show');
+}
+function showCustomerOrderSuccess(payload,response){
+  const code=String((response&& (response.kodePesanan||response.noPesanan)) || payload.kodePesanan || payload.noPesanan || '-');
+  const codeEl=document.getElementById('customerSuccessCode');
+  const detailEl=document.getElementById('customerSuccessDetail');
+  const items=cart.map((item,index)=>`${index+1}. ${item.name} x${item.qty}`).join('\n');
+  if(codeEl)codeEl.textContent=`Kode Pesanan: ${code}`;
+  if(detailEl)detailEl.textContent=[
+    `Nama: ${payload.nama||'-'}`,
+    `Tanggal ambil: ${formatDbDate(payload.tanggalAmbil)}`,
+    `Tanggal kembali: ${formatDbDate(payload.tanggalKembali)}`,
+    `Daftar pesanan:\n${items}`,
+    `Total: ${fmt(Number(payload.total)||0)}`
+  ].join('\n');
+  const modal=document.getElementById('modalOrderSuccess');
+  if(modal)modal.classList.add('show');
+}
+async function konfirmasiPesanCustomer(){
+  if(isCustomerOrderSubmitting)return;
+  const input=document.getElementById('customerOrderPassword');
+  const password=String(input&&input.value||'').trim();
+  if(!password){toast('Password pesanan wajib diisi');if(input)input.focus();return}
+  if(!lastInvoicePayload)lastInvoicePayload=buildCurrentOrderPayload();
+  const payload=buildCurrentOrderPayload();
+  isCustomerOrderSubmitting=true;
+  const button=document.getElementById('btnConfirmCustomerOrder');
+  if(button){button.disabled=true;button.innerHTML='<i class="fas fa-spinner fa-spin"></i> Menyimpan...'}
+  try{
+    const response=await createCustomerOrderToSheet(payload,password);
+    if(response && response.success===false)throw new Error(response.message||'Gagal menyimpan pesanan');
+    const code=(response && (response.kodePesanan||response.noPesanan))||'';
+    if(code){payload.kodePesanan=code;payload.noPesanan=code}
+    lastInvoicePayload=payload;
+    tutupKonfirmasiPesan();
+    tutupModal();
+    showCustomerOrderSuccess(payload,response||{});
+  }catch(err){
+    toast(`Gagal menyimpan pesanan: ${normalizeApiMessage(err.message)}`);
+  }finally{
+    isCustomerOrderSubmitting=false;
+    if(button){button.disabled=false;button.innerHTML='<i class="fas fa-paper-plane"></i> Pesan'}
+  }
+}
+['modalKonfirmasiPesan','modalOrderSuccess'].forEach(id=>{
+  const modal=document.getElementById(id);
+  if(modal)modal.addEventListener('click',e=>{if(e.target===modal){id==='modalKonfirmasiPesan'?tutupKonfirmasiPesan():tutupOrderSuccess()}});
+});
+
+function setAdminSection(section){
+  const allowed=['orders','manual','items','stock'];
+  const next=allowed.includes(section)?section:'orders';
+  adminActiveSection=next;
+
+  const sections={
+    orders:['adminOrdersSection','adminOrdersListSection'],
+    manual:['adminFormWrap'],
+    items:['adminItemWrap'],
+    stock:['adminStockWrap']
+  };
+  const allIds=[...new Set(Object.values(sections).flat())];
+  allIds.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.style.display=sections[next].includes(id)?'block':'none';
+  });
+
+  const buttons={
+    orders:'btnAdminOrders',
+    manual:'btnAdminManual',
+    items:'btnAdminItems',
+    stock:'btnAdminStock'
+  };
+  Object.entries(buttons).forEach(([key,id])=>{
+    const btn=document.getElementById(id);
+    if(btn)btn.classList.toggle('active',key===next);
+  });
+
+  if(next==='manual'){
+    resetAdminForm();
+  }else if(next==='items'){
+    populateAdminItemCategories();
+    renderAdminItemManager();
+  }else if(next==='stock'){
+    loadStockMapFromServer();
+  }else{
+    closeAdminItemForm();
+    pendingStockChanges={};
+    updateSaveStockButtonState();
+  }
 }
 function isAuthTokenExpiredMessage(message){
   const txt=String(message||'').toLowerCase();
@@ -160,10 +274,8 @@ function resetAdminForm(){
   document.getElementById('admStatus').value='Baru';
 }
 function toggleAdminForm(){
-  const w=document.getElementById('adminFormWrap');
-  const show=w.style.display!=='block';
-  w.style.display=show?'block':'none';
-  if(show)resetAdminForm();
+  if(!isAdminLoggedIn()){toast('Login admin dulu');return}
+  setAdminSection(adminActiveSection==='manual'?'orders':'manual');
 }
 function hitungAdminKembali(){
   const tgl=document.getElementById('admTglAmbil').value;
@@ -722,6 +834,25 @@ async function createOrderToSheet(orderData){
     }
   }
 }
+async function createCustomerOrderToSheet(orderData,password){
+  if(!isGasConfigured()) throw new Error('URL Google Apps Script belum diisi');
+  const payload=JSON.stringify(orderData);
+  return runAcrossGasEndpoints(async(endpoint)=>{
+    const params={action:'customercreate',payload,orderPassword:String(password||'')};
+    try{
+      const res=await fetch(endpoint,{method:'POST',body:new URLSearchParams(params)});
+      const body=await res.text();
+      if(!res.ok)throw new Error(`HTTP ${res.status}`);
+      if(isDoGetDoPostMissingError(body)||looksLikeHtmlResponse(body))throw new Error(body);
+      let data=null;
+      try{data=JSON.parse(body)}catch(_err){throw new Error('Respons Web App tidak valid (bukan JSON).')}
+      return ensureApiSuccess(data,'Gagal menyimpan pesanan.');
+    }catch(_fetchErr){
+      const data=await jsonpRequest(params,endpoint);
+      return ensureApiSuccess(data,'Gagal menyimpan pesanan.');
+    }
+  });
+}
 async function loadOrdersFromSheet(){
   if(!isAdminLoggedIn())return;
   syncAdminFilterInputs();
@@ -777,6 +908,7 @@ function renderAdminOrders(rows){
       <td data-label="Aksi">
         <div class="admin-row-actions">
           <button class="admin-mini-btn danger" onclick="deleteOrder(decodeURIComponent('${noEnc}'))">Hapus</button>
+          <button class="admin-mini-btn icon" type="button" title="Cetak invoice" aria-label="Cetak invoice ${escapeHtml(r.kodePesanan||r.noPesanan||'')}" onclick="printAdminOrder(decodeURIComponent('${noEnc}'))"><i class="fas fa-print"></i></button>
         </div>
       </td>
     </tr>`;
@@ -806,10 +938,103 @@ function renderAdminOrders(rows){
         <div class="admin-mobile-actions">
           <select class="admin-status" onchange="updateOrderStatus(decodeURIComponent('${noEnc}'),this.value)">${opts}</select>
           <button class="admin-mini-btn danger" onclick="deleteOrder(decodeURIComponent('${noEnc}'))">Hapus</button>
+          <button class="admin-mini-btn icon" type="button" title="Cetak invoice" aria-label="Cetak invoice ${escapeHtml(r.kodePesanan||r.noPesanan||'')}" onclick="printAdminOrder(decodeURIComponent('${noEnc}'))"><i class="fas fa-print"></i></button>
         </div>
       </div>`;
     }).join('');
   }
+}
+function getCatalogPriceByName(name){
+  const target=String(name||'').trim().toLowerCase();
+  if(!target)return 0;
+  const source=[
+    ...(typeof ITEMS_SATUAN!=='undefined'?ITEMS_SATUAN:[]),
+    ...(typeof ITEMS_PAKET!=='undefined'?ITEMS_PAKET:[])
+  ];
+  const found=source.find(item=>String(item.name||'').trim().toLowerCase()===target);
+  return found ? Number(found.price)||0 : 0;
+}
+function parseAdminOrderItems(daftarItem,duration){
+  const dur=Math.max(1,Number(duration)||1);
+  return String(daftarItem||'')
+    .split(',')
+    .map(part=>part.trim())
+    .filter(Boolean)
+    .map(part=>{
+      const match=part.match(/^(.*?)\s+x(\d+)$/i);
+      const name=(match?match[1]:part).trim();
+      const qty=match?Number(match[2])||1:1;
+      const price=getCatalogPriceByName(name);
+      return {name,qty,price,total:price*qty*dur,duration:dur};
+    });
+}
+function fillInvoiceFromAdminOrder(order){
+  if(!order)return false;
+  const dur=Math.max(1,Number(order.durasi)||1);
+  const total=Number(order.total)||0;
+  const perHari=dur>0?Math.round(total/dur):total;
+  const items=parseAdminOrderItems(order.daftarItem,dur);
+  const tbody=document.getElementById('rcptTbody');
+
+  document.getElementById('rcptDate').innerText=formatDbDate(order.waktuOrder||new Date());
+  applyKodePesananToInvoice(order.kodePesanan||order.noPesanan||'');
+  document.getElementById('rcptNama').innerText=order.nama||'-';
+  document.getElementById('rcptWA').innerText=order.whatsapp||'-';
+  document.getElementById('rcptJaminan').innerText=order.jaminan||'-';
+  const rcptNote=document.getElementById('rcptCatatan');
+  if(rcptNote)rcptNote.innerText=order.catatan||'-';
+  document.getElementById('rcptAmbil').innerText=formatDbDate(order.tanggalAmbil);
+  document.getElementById('rcptKembali').innerText=formatDbDate(order.tanggalKembali);
+  document.getElementById('rcptDurasi').innerText=dur;
+  document.getElementById('rcptDurRow').innerText=dur;
+  if(tbody){
+    tbody.innerHTML='';
+    if(items.length){
+      items.forEach(item=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${escapeHtml(item.name)}</td><td>${item.price?fmt(item.price):'-'}</td><td>${item.qty}</td><td>${item.total?fmt(item.total):'-'}</td>`;
+        tbody.appendChild(tr);
+      });
+    }else{
+      const tr=document.createElement('tr');
+      tr.innerHTML='<td colspan="4">Tidak ada item</td>';
+      tbody.appendChild(tr);
+    }
+  }
+  document.getElementById('rcptSubtotal').innerText=fmt(perHari);
+  document.getElementById('rcptGrandTotal').innerText=fmt(total);
+  lastInvoicePayload={
+    kodePesanan:order.kodePesanan||order.noPesanan||'',
+    noPesanan:order.kodePesanan||order.noPesanan||'',
+    nama:order.nama||'',
+    whatsapp:order.whatsapp||'',
+    jaminan:order.jaminan||'',
+    catatan:order.catatan||'',
+    tanggalAmbil:order.tanggalAmbil||'',
+    tanggalKembali:order.tanggalKembali||'',
+    durasi:dur,
+    daftarItem:order.daftarItem||'',
+    total,
+    waktuOrder:order.waktuOrder||'',
+    status:order.status||'Baru'
+  };
+  updateInvoiceDbButton();
+  return true;
+}
+function printAdminOrder(noPesanan){
+  if(!isAdminLoggedIn()){toast('Login admin dulu');return}
+  const key=String(noPesanan||'');
+  const order=(adminOrdersAll||[]).find(r=>
+    String(r.noPesanan||'')===key ||
+    String(r.kodePesanan||'')===key ||
+    String(r.idInternal||'')===key
+  );
+  if(!order){toast('Order tidak ditemukan');return}
+  if(!fillInvoiceFromAdminOrder(order)){toast('Invoice belum bisa dibuat');return}
+  const modal=document.getElementById('modalRingkasan');
+  if(modal)modal.classList.add('show');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>window.print(),120);
 }
 async function updateOrderStatus(noPesanan,status){
   const key=`${noPesanan}|${status}`;
@@ -920,34 +1145,12 @@ async function masukDatabaseOrder(){
 
 function toggleStockPanel(){
   if(!isAdminLoggedIn()){toast('Login admin dulu');return}
-  const panel=document.getElementById('adminStockWrap');
-  if(!panel)return;
-  const show=panel.style.display!=='block';
-  panel.style.display=show?'block':'none';
-  const itemPanel=document.getElementById('adminItemWrap');
-  if(show && itemPanel)itemPanel.style.display='none';
-  if(show){
-    loadStockMapFromServer();
-  }else{
-    pendingStockChanges={};
-    updateSaveStockButtonState();
-  }
+  setAdminSection(adminActiveSection==='stock'?'orders':'stock');
 }
 
 function toggleItemPanel(){
   if(!isAdminLoggedIn()){toast('Login admin dulu');return}
-  const panel=document.getElementById('adminItemWrap');
-  if(!panel)return;
-  const show=panel.style.display!=='block';
-  panel.style.display=show?'block':'none';
-  const stockPanel=document.getElementById('adminStockWrap');
-  if(show && stockPanel)stockPanel.style.display='none';
-  if(show){
-    populateAdminItemCategories();
-    renderAdminItemManager();
-  }else{
-    closeAdminItemForm();
-  }
+  setAdminSection(adminActiveSection==='items'?'orders':'items');
 }
 
 function populateAdminItemCategories(){

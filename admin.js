@@ -1,8 +1,8 @@
 // Admin logic (Google Sheet + auth)
 let adminStockLoaded = false;
 let adminOrdersAll = [];
-let adminFilterState = {mode:'all',date:'',month:'',keyword:''};
-let adminFilterDraft = {mode:'all',date:'',month:'',keyword:''};
+let adminFilterState = {mode:'today',date:'',month:'',keyword:''};
+let adminFilterDraft = {mode:'today',date:'',month:'',keyword:''};
 let adminStockSnapshot = {};
 let pendingStockChanges = {};
 let stockSearchKeyword = '';
@@ -373,6 +373,13 @@ function dateKeyToMs(key){
   const d=new Date(`${key}T00:00:00`);
   return Number.isNaN(d.getTime()) ? 0 : d.getTime();
 }
+function getTodayDateKey(){
+  const d=new Date();
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
 function getOrderSortKey(order){
   const ambilKey=normalizeOrderDateKey(order.tanggalAmbil||'');
   const kembaliKey=normalizeOrderDateKey(order.tanggalKembali||'');
@@ -393,11 +400,14 @@ function compareOrderRows(a,b){
 function hasOrderFilter(stateObj){
   const s=stateObj||adminFilterState;
   if((s.mode||'all')==='all')return false;
+  if((s.mode||'')==='today')return true;
   if((s.mode||'date')==='month')return !!s.month;
   return !!s.date;
 }
 function setAdminFilterMode(mode){
-  if(mode==='month'){
+  if(mode==='today'){
+    adminFilterDraft.mode='today';
+  }else if(mode==='month'){
     adminFilterDraft.mode='month';
   }else if(mode==='all'){
     adminFilterDraft.mode='all';
@@ -456,6 +466,7 @@ function syncAdminFilterInputs(){
   if(searchEl)searchEl.value=adminFilterDraft.keyword||'';
   if(timeLbl){
     if(adminFilterDraft.mode==='month')timeLbl.innerText='Filter Bulan';
+    else if(adminFilterDraft.mode==='today')timeLbl.innerText='Hari Ini';
     else if(adminFilterDraft.mode==='all')timeLbl.innerText='';
     else timeLbl.innerText='Filter Tanggal';
   }
@@ -477,6 +488,9 @@ function applyAdminOrderFilters(rows){
   if(hasOrderFilter(adminFilterState)){
     if(adminFilterState.mode==='month'){
       list=list.filter(r=>normalizeOrderDateKey(r.tanggalAmbil||'').startsWith(`${adminFilterState.month}-`));
+    }else if(adminFilterState.mode==='today'){
+      const todayKey=getTodayDateKey();
+      list=list.filter(r=>normalizeOrderDateKey(r.tanggalAmbil||'')===todayKey);
     }else{
       list=list.filter(r=>normalizeOrderDateKey(r.tanggalAmbil||'')===adminFilterState.date);
     }
@@ -490,8 +504,8 @@ function refreshAdminOrderView(){
   updateAdminRecap(filtered);
 }
 function resetAdminFilters(){
-  adminFilterState={mode:'all',date:'',month:'',keyword:''};
-  adminFilterDraft={mode:'all',date:'',month:'',keyword:''};
+  adminFilterState={mode:'today',date:'',month:'',keyword:''};
+  adminFilterDraft={mode:'today',date:'',month:'',keyword:''};
   if(adminSearchDebounceTimer){
     clearTimeout(adminSearchDebounceTimer);
     adminSearchDebounceTimer=null;
@@ -520,6 +534,9 @@ function updateAdminRecap(filteredRows){
   }else if(mode==='date'){
     if(orderLabel)orderLabel.innerText='Order Tanggal Ini';
     if(omzetLabel)omzetLabel.innerText='Omzet Tanggal Ini';
+  }else if(mode==='today'){
+    if(orderLabel)orderLabel.innerText='Order Hari Ini';
+    if(omzetLabel)omzetLabel.innerText='Omzet Hari Ini';
   }else{
     if(orderLabel)orderLabel.innerText='Total Order';
     if(omzetLabel)omzetLabel.innerText='Total Omzet';
@@ -570,6 +587,7 @@ function getAdminOrdersEmptyMessage(){
   const mode=(adminFilterState && adminFilterState.mode) ? adminFilterState.mode : 'all';
   if(mode==='month')return 'Belum ada order pada bulan yang dipilih.';
   if(mode==='date')return 'Belum ada order pada tanggal yang dipilih.';
+  if(mode==='today')return 'Belum ada order hari ini.';
   return 'Belum ada data order.';
 }
 function parseDateFlexibleAdmin_(value){
@@ -1032,9 +1050,9 @@ function printAdminOrder(noPesanan){
   if(!order){toast('Order tidak ditemukan');return}
   if(!fillInvoiceFromAdminOrder(order)){toast('Invoice belum bisa dibuat');return}
   const modal=document.getElementById('modalRingkasan');
-  if(modal)modal.classList.add('show');
-  document.body.style.overflow='hidden';
-  setTimeout(()=>window.print(),120);
+  if(modal)modal.classList.remove('show');
+  document.body.style.overflow='';
+  setTimeout(()=>window.print(),80);
 }
 async function updateOrderStatus(noPesanan,status){
   const key=`${noPesanan}|${status}`;

@@ -553,8 +553,8 @@
     <div class="admin-modal-body">
       <div class="admin-login-title">Konfirmasi Pesanan</div>
       <div class="cf-field">
-        <div class="cf-label">Password Pesanan</div>
-        <input type="password" class="cf-input" id="customerOrderPassword" placeholder="Masukkan password" autocomplete="off" onkeydown="if(event.key==='Enter')konfirmasiPesanCustomer()">
+        <div class="cf-label">Kode Verifikasi</div>
+        <input type="text" class="cf-input one-time-order-code" id="customerOrderPassword" name="customer_order_code" placeholder="Masukkan kode" autocomplete="one-time-code" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" onkeydown="if(event.key==='Enter')konfirmasiPesanCustomer()">
       </div>
     </div>
     <div class="modal-actions">

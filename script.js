@@ -1,11 +1,19 @@
 ﻿// --- DATA ---
 
 const ITEMS_SATUAN = [
+<<<<<<< HEAD
   {id:'i001',name:'Tenda 2 Layer 4-5P Tendaki Borneo Black',price:45000,cat:'Tenda',desc:'Kapasitas 4-5 orang'},
   {id:'i002',name:'Tenda 2 Layer 4-5P Tendaki Borneo Brown',price:45000,cat:'Tenda',desc:'Kapasitas 4-5 orang'},
   {id:'i003',name:'Tenda 2 Layer 4-5P Tendaki Borneo White Pro',price:45000,cat:'Tenda',desc:'Kapasitas 4-5 orang'},
   {id:'i004',name:'Tenda 2 Layer 4-5P Tendaki Borneo Black Pro',price:45000,cat:'Tenda',desc:'Kapasitas 4-5 orang'},
   {id:'i005',name:'Tenda 2 Layer 3-4P Wildshell Rote',price:40000,cat:'Tenda',desc:'Kapasitas 3-4 orang'},
+=======
+  {id:'i001',name:'Tenda 2 Layer 4-5P Tendaki Borneo Black',price:40000,cat:'Tenda',desc:'Kapasitas 4-5 orang'},
+  {id:'i002',name:'Tenda 2 Layer 4-5P Tendaki Borneo Brown',price:40000,cat:'Tenda',desc:'Kapasitas 4-5 orang'},
+  {id:'i003',name:'Tenda 2 Layer 4-5P Tendaki Borneo White Pro',price:40000,cat:'Tenda',desc:'Kapasitas 4-5 orang'},
+  {id:'i004',name:'Tenda 2 Layer 4-5P Tendaki Borneo Black Pro',price:40000,cat:'Tenda',desc:'Kapasitas 4-5 orang'},
+  {id:'i005',name:'Tenda 2 Layer 3-4P Wildshell Rote',price:35000,cat:'Tenda',desc:'Kapasitas 3-4 orang'},
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   {id:'i006',name:'Tenda 2 Layer 2P Quechua MH100',price:30000,cat:'Tenda',desc:'Kapasitas 2 orang'},
 
   {id:'i007',name:'Carrier Toba 60L',price:25000,cat:'Carrier / Tas',desc:'Keril Arei Toba 60L'},
@@ -13,7 +21,11 @@ const ITEMS_SATUAN = [
   {id:'i009',name:'Carrier Python 60L',price:25000,cat:'Carrier / Tas',desc:'Keril Reptil Python 60L'},
   {id:'i010',name:'Carrier Horus 40L',price:20000,cat:'Carrier / Tas',desc:'Keril Zarventure Horus 40L'},
   {id:'i011',name:'Carrier Bunglon 45L',price:20000,cat:'Carrier / Tas',desc:'Keril Reptil Bunglon 45L'},
+<<<<<<< HEAD
   {id:'i012',name:'Carrier Alpine 48L',price:25000,cat:'Carrier / Tas',desc:'Keril Monte Alpine Trail Red 48L'},
+=======
+  {id:'i012',name:'Carrier Alpine 48L',price:20000,cat:'Carrier / Tas',desc:'Keril Monte Alpine Trail Red 48L'},
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   {id:'i013',name:'Semi Carrier Taipan 25L',price:20000,cat:'Carrier / Tas',desc:'Semi keril kapasitas 25L'},
 
   {id:'i014',name:'Hydropack Speed Trail 12L',price:15000,cat:'Hydropack / Daypack',desc:'Kapasitas 12L'},
@@ -61,7 +73,11 @@ const ITEMS_SATUAN = [
   {id:'i053',name:'UPS Reflective Camo',price:15000,cat:'Celana',desc:''},
   {id:'i054',name:'Celana Credifox',price:15000,cat:'Celana',desc:''},
 
+<<<<<<< HEAD
   {id:'i055',name:'Kupluk Arc�',price:10000,cat:'Topi / Kupluk',desc:''},
+=======
+  {id:'i055',name:'Kupluk Arc�',price:8000,cat:'Topi / Kupluk',desc:''},
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   {id:'i056',name:'Kupluk Bintang',price:5000,cat:'Topi / Kupluk',desc:''},
   {id:'i057',name:'Kupluk Penak Kemping',price:5000,cat:'Topi / Kupluk',desc:''},
   {id:'i058',name:'Kupluk Spiderman',price:5000,cat:'Topi / Kupluk',desc:''},
@@ -103,14 +119,22 @@ const ITEMS_SATUAN = [
 
   {id:'i092',name:'Sleeping Bag',price:10000,cat:'Perlengkapan Camping',desc:''},
   {id:'i093',name:'Matras Foam',price:10000,cat:'Perlengkapan Camping',desc:''},
+<<<<<<< HEAD
   {id:'i094',name:'Matras Tidur Gulung',price:5000,cat:'Perlengkapan Camping',desc:''},
+=======
+  {id:'i094',name:'Matras Tidur Gulung',price:10000,cat:'Perlengkapan Camping',desc:''},
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   {id:'i095',name:'Kursi Lipat',price:10000,cat:'Perlengkapan Camping',desc:''},
   {id:'i096',name:'Kursi Lipat Jumbo',price:15000,cat:'Perlengkapan Camping',desc:''},
   {id:'i097',name:'Kursi Lipat Glamping',price:20000,cat:'Perlengkapan Camping',desc:''},
   {id:'i098',name:'Meja Box Glamping',price:15000,cat:'Perlengkapan Camping',desc:''},
   {id:'i099',name:'Meja Lipat Aluminium',price:15000,cat:'Perlengkapan Camping',desc:''},
   {id:'i100',name:'Meja Lipat Kain',price:10000,cat:'Perlengkapan Camping',desc:''},
+<<<<<<< HEAD
   {id:'i101',name:'Lampu Tenda Baterai',price:5000,cat:'Perlengkapan Camping',desc:''},
+=======
+  {id:'i101',name:'Lampu Tenda Baterai',price:4000,cat:'Perlengkapan Camping',desc:''},
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   {id:'i102',name:'Lampu Tenda Cas',price:8000,cat:'Perlengkapan Camping',desc:''},
   {id:'i103',name:'Flysheet 2x3',price:10000,cat:'Perlengkapan Camping',desc:''},
   {id:'i104',name:'Flysheet 4x5',price:15000,cat:'Perlengkapan Camping',desc:''},
@@ -143,8 +167,13 @@ const ITEMS_SATUAN = [
   {id:'i129',name:'Keranjang Snack',price:2000,cat:'Piknik',desc:''},
   {id:'i130',name:'Tas Eceng Gondok',price:10000,cat:'Piknik',desc:''},
   {id:'i131',name:'Alas Waterproof',price:15000,cat:'Piknik',desc:'Rentang harga 5.000 - 15.000/hari'},
+<<<<<<< HEAD
   {id:'i132',name:'Alas Kanvas Polos',price:15000,cat:'Piknik',desc:''},
   {id:'i133',name:'Alas Kotak',price:15000,cat:'Piknik',desc:''},
+=======
+  {id:'i132',name:'Alas Kanvas Polos',price:10000,cat:'Piknik',desc:''},
+  {id:'i133',name:'Alas Kotak',price:10000,cat:'Piknik',desc:''},
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   {id:'i134',name:'Kamera Analog',price:5000,cat:'Piknik',desc:''},
   {id:'i135',name:'Koran Vintage',price:3000,cat:'Piknik',desc:''},
   {id:'i136',name:'Majalah Palsu',price:3000,cat:'Piknik',desc:''},
@@ -162,6 +191,7 @@ const ITEMS_SATUAN = [
 ];
 
 const ITEMS_PAKET = [
+<<<<<<< HEAD
   {id:'p1',name:'Kemping Ceria 1',price:90000,cat:'Paket Kemping',desc:'Tenda 2 Layer 4-5P (1 pcs), Kompor + Gas + Nesting (1 paket), Matras tidur (2 pcs), Sleeping bag (2 pcs), Headlamp (2 pcs)'},
   {id:'p2',name:'Kemping Ceria 2',price:115000,cat:'Paket Kemping',desc:'Tenda 2 Layer 4-5P (1 pcs), Kompor + Gas + Nesting (1 paket), Matras tidur (2 pcs), Sleeping bag (2 pcs), Headlamp (2 pcs), Kursi lipat (2 pcs), Meja kain (1 pcs)'},
   {id:'p3',name:'Kemping Ceria 3',price:135000,cat:'Paket Kemping',desc:'Tenda 2 Layer 4-5P (1 pcs), Kompor + Gas + Nesting (1 paket), Matras tidur (2 pcs), Tas keril 60L (1 pcs), Sleeping bag (2 pcs), Headlamp (2 pcs), Kursi lipat (2 pcs), Meja kain (1 pcs), Lampu tenda (1 pcs, belum termasuk baterai)'},
@@ -203,6 +233,46 @@ const ITEMS_PAKET = [
   {id:'p34',name:'4 Kursi XL + 1 Meja Aluminium',price:40000,cat:'Paket Kursi & Meja',desc:'Kursi XL (4 pcs), Meja aluminium (1 pcs)'},
   {id:'p40',name:'Paket Jumbo',price:20000,cat:'Paket Kursi & Meja',desc:'Kursi lipat jumbo (2 pcs)'},
   {id:'p41',name:'Paket Bersantai',price:40000,cat:'Paket Kursi & Meja',desc:'Kursi lipat glamping (2 pcs), Box meja (1 pcs)'},
+=======
+  {id:'p1',name:'Kemping Ceria 1',price:85000,cat:'Paket Kemping',desc:'Tenda 4-5P, Kompor + Gas + Nesting, Matras 2 pcs, Sleeping Bag 2 pcs, Headlamp 2 pcs'},
+  {id:'p2',name:'Kemping Ceria 2',price:110000,cat:'Paket Kemping',desc:'Tenda 4-5P, Kompor + Gas + Nesting, Matras 2 pcs, Sleeping Bag 2 pcs, Headlamp 2 pcs, Kursi Lipat 2 pcs, Meja Kain'},
+  {id:'p3',name:'Kemping Ceria 3',price:130000,cat:'Paket Kemping',desc:'Tenda 4-5P, Kompor + Gas + Nesting, Matras 2 pcs, Keril 60L, Sleeping Bag 2 pcs, Headlamp 2 pcs, Kursi Lipat 2 pcs, Meja Kain, Lampu Tenda'},
+  {id:'p4',name:'Kemping Rame2',price:250000,cat:'Paket Kemping',desc:'Tenda 4-5P 2 pcs, Kompor + Gas + Nesting, Matras 4 pcs, Keril 60L 2 pcs, Sleeping Bag 4 pcs, Headlamp 4 pcs, Kursi Lipat 4 pcs, Meja Kain 2 pcs, Lampu Tenda 2 pcs'},
+  {id:'p5',name:'Kemping Berdua',price:75000,cat:'Paket Kemping',desc:'Tenda 2P, Kompor + Gas + Nesting, Matras 2 pcs, Sleeping Bag 2 pcs, Headlamp 2 pcs'},
+  {id:'p6',name:'Kemping Bertiga',price:100000,cat:'Paket Kemping',desc:'Tenda 3-4P, Kompor + Gas + Nesting, Matras 3 pcs, Sleeping Bag 3 pcs, Headlamp 3 pcs'},
+  {id:'p7',name:'Kemping Berempat',price:120000,cat:'Paket Kemping',desc:'Tenda 4-5P, Kompor + Gas + Nesting, Matras 4 pcs, Sleeping Bag 4 pcs, Headlamp 4 pcs'},
+  {id:'p8',name:'Kemping Komplit',price:170000,cat:'Paket Kemping',desc:'Tenda 4-5P, Kompor + Gas + Nesting, Matras 4 pcs, Sleeping Bag 4 pcs, Headlamp 4 pcs, Kursi Lipat 4 pcs, Meja Lipat 2 pcs, Lampu Tenda'},
+  {id:'p9',name:'Kemping Ranti Ber-2',price:110000,cat:'Paket Kemping',desc:'Tenda 2P, Kompor + Gas + Nesting, Matras 2 pcs, Sleeping Bag 2 pcs, Headlamp 2 pcs, Keril 60L, Trekking Pole 2 pcs'},
+  {id:'p10',name:'Kemping Ranti Ber-4',price:195000,cat:'Paket Kemping',desc:'Tenda 3-4P, Kompor + Gas + Nesting, Matras 4 pcs, Sleeping Bag 4 pcs, Headlamp 4 pcs, Keril 60L 2 pcs, Trekking Pole 4 pcs, Lampu Tenda'},
+
+  {id:'p11',name:'Paket Ijen Basic',price:25000,cat:'Paket Ijen',desc:'Trekking Pole, Masker Gas, Sarung Tangan, Headlamp'},
+  {id:'p12',name:'Paket Ijen A',price:35000,cat:'Paket Ijen',desc:'Trekking Pole, Masker Gas, Sarung Tangan, Headlamp, Sepatu'},
+  {id:'p13',name:'Paket Ijen B',price:40000,cat:'Paket Ijen',desc:'Trekking Pole, Masker Gas, Sepatu, Sarung Tangan, Headlamp, Jaket'},
+  {id:'p14',name:'Paket Ijen Komplit',price:50000,cat:'Paket Ijen',desc:'Trekking Pole, Masker Gas, Sarung Tangan, Headlamp, Jaket, Celana'},
+
+  {id:'p15',name:'Tektok Basic',price:30000,cat:'Paket Tektok',desc:''},
+  {id:'p16',name:'Tektok A',price:40000,cat:'Paket Tektok',desc:''},
+  {id:'p17',name:'Tektok B',price:50000,cat:'Paket Tektok',desc:''},
+  {id:'p18',name:'Tektok Komplit',price:60000,cat:'Paket Tektok',desc:''},
+
+  {id:'p19',name:'Paket Memasak',price:20000,cat:'Paket Masak / Grill',desc:''},
+  {id:'p20',name:'Memasak Komplit',price:25000,cat:'Paket Masak / Grill',desc:''},
+  {id:'p21',name:'Grill Ceria',price:25000,cat:'Paket Masak / Grill',desc:''},
+  {id:'p22',name:'Grill Komplit',price:35000,cat:'Paket Masak / Grill',desc:''},
+  {id:'p23',name:'Paket Ceria',price:45000,cat:'Paket Masak / Grill',desc:''},
+  {id:'p24',name:'Paket Memengan',price:45000,cat:'Paket Masak / Grill',desc:''},
+  {id:'p25',name:'Paket Dolanan',price:40000,cat:'Paket Masak / Grill',desc:''},
+  {id:'p26',name:'Paket Bahagia',price:50000,cat:'Paket Masak / Grill',desc:''},
+
+  {id:'p27',name:'2 Kursi XL',price:15000,cat:'Paket Kursi & Meja',desc:'Kursi XL 2 pcs'},
+  {id:'p28',name:'4 Kursi XL',price:30000,cat:'Paket Kursi & Meja',desc:'Kursi XL 4 pcs'},
+  {id:'p29',name:'6 Kursi XL',price:40000,cat:'Paket Kursi & Meja',desc:'Kursi XL 6 pcs'},
+  {id:'p30',name:'8 Kursi XL',price:50000,cat:'Paket Kursi & Meja',desc:'Kursi XL 8 pcs'},
+  {id:'p31',name:'2 Kursi XL + 1 Meja Kain',price:25000,cat:'Paket Kursi & Meja',desc:'Kursi XL 2 pcs + Meja Kain 1 pcs'},
+  {id:'p32',name:'2 Kursi XL + 1 Meja Aluminium',price:30000,cat:'Paket Kursi & Meja',desc:'Kursi XL 2 pcs + Meja Aluminium 1 pcs'},
+  {id:'p33',name:'4 Kursi XL + 2 Meja Kain',price:40000,cat:'Paket Kursi & Meja',desc:'Kursi XL 4 pcs + Meja Kain 2 pcs'},
+  {id:'p34',name:'4 Kursi XL + 1 Meja Aluminium',price:40000,cat:'Paket Kursi & Meja',desc:'Kursi XL 4 pcs + Meja Aluminium 1 pcs'},
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 
   {id:'p35',name:'Paket Kencan',price:30000,cat:'Paket Piknik',desc:''},
   {id:'p36',name:'Paket Pasang',price:35000,cat:'Paket Piknik',desc:''},
@@ -221,10 +291,16 @@ function normalizeManagedItem(item){
   const cat=String(item && item.cat || '').trim();
   const price=Math.max(0,Number(item && item.price || 0));
   const desc=String(item && item.desc || '').trim();
+<<<<<<< HEAD
   const img=String(item && item.img || '').trim();
   const type=String(item && item.type || '').toLowerCase()==='paket' || PACKAGE_CATEGORY_SET.has(cat) ? 'paket' : 'satuan';
   if(!id || !name || !cat)return null;
   return {id,name,price,cat,desc,img,type};
+=======
+  const type=String(item && item.type || '').toLowerCase()==='paket' || PACKAGE_CATEGORY_SET.has(cat) ? 'paket' : 'satuan';
+  if(!id || !name || !cat)return null;
+  return {id,name,price,cat,desc,type};
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 }
 function getManagedItems(){
   const items=[
@@ -246,7 +322,11 @@ function syncManagedItemsToRuntime(items){
   ITEMS_PAKET.length=0;
   normalized.forEach(item=>{
     const target=item.type==='paket' ? ITEMS_PAKET : ITEMS_SATUAN;
+<<<<<<< HEAD
     target.push({id:item.id,name:item.name,price:item.price,cat:item.cat,desc:item.desc,img:item.img||''});
+=======
+    target.push({id:item.id,name:item.name,price:item.price,cat:item.cat,desc:item.desc});
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   });
 }
 function saveManagedItems(items){
@@ -331,7 +411,11 @@ let lastCartRenderHash = '';
 let catalogFirstPaintDone = false;
 
 const GAS_WEB_APP_URL_KEY = 'PKB_GAS_WEB_APP_URL';
+<<<<<<< HEAD
 const GAS_WEB_APP_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbwIfa41ZkjXiNT3Kb7DzdeBIHE0DUHhQ1jUXBwZjtvjjKeZXE-Jv3qNwtsTQLzfUeJ7/exec';
+=======
+const GAS_WEB_APP_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbx3zlkYJ8hA22nhcLC_PSRWN1SlRgTk_7K_MTYSGH_0UQVB_X6Cago7CxxlMcqeURNQ/exec';
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 function normalizeGasEndpointUrl(url){
   const raw=String(url||'').trim();
   if(!raw)return'';
@@ -347,7 +431,11 @@ if(GAS_WEB_APP_URL_OVERRIDE_RAW && !GAS_WEB_APP_URL_OVERRIDE){
 }
 const GAS_WEB_APP_URL = GAS_WEB_APP_URL_OVERRIDE || GAS_WEB_APP_URL_DEFAULT;
 const ADMIN_TOKEN_KEY = 'penak_admin_token';
+<<<<<<< HEAD
 const ORDER_STATUS = ['Aktif','Selesai'];
+=======
+const ORDER_STATUS = ['Baru','Diproses','Diambil','Selesai','Cancel'];
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 const STOCK_STATUS = ['tersedia','habis','maintenance'];
 const WA_NUMBER_DISPLAY = '081333758178';
 const WA_NUMBER_INTERNATIONAL = '';
@@ -586,7 +674,11 @@ function buildCurrentOrderPayload(){
     daftarItem:formatItemList(),
     total,
     waktuOrder:fmtDateIndonesia(new Date()),
+<<<<<<< HEAD
     status:'Aktif'
+=======
+    status:'Baru'
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   };
   const existingCode=(lastInvoicePayload && (lastInvoicePayload.kodePesanan || lastInvoicePayload.noPesanan)) || '';
   if(existingCode && orderPayloadFingerprint(lastInvoicePayload)===orderPayloadFingerprint(payload)){
@@ -630,10 +722,15 @@ function applyKodePesananToInvoice(kode){
 function generateOrderNum(){
   // Kode pesanan final ditetapkan oleh backend (GAS) dengan format PKB-001 dst.
   currentOrderNum='';
+<<<<<<< HEAD
   const dEl=document.getElementById('orderNumD');
   const mEl=document.getElementById('orderNumM');
   if(dEl)dEl.innerText=currentOrderNum;
   if(mEl)mEl.innerText=currentOrderNum;
+=======
+  document.getElementById('orderNumD').innerText=currentOrderNum;
+  document.getElementById('orderNumM').innerText=currentOrderNum;
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   return currentOrderNum;
 }
 
@@ -696,11 +793,16 @@ function bindMobileSheetViewportSync(){
 }
 
 window.onload = function(){
+<<<<<<< HEAD
+=======
+  const today = toISODate(new Date());
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   registerServiceWorker();
   bindMobileSheetViewportSync();
   const hdrWa=document.querySelector('.hdr-wa');
   if(hdrWa)hdrWa.href='https://www.instagram.com/penakkemping/';
   loadManagedItemsFromStorage();
+<<<<<<< HEAD
 
   const isCustomerPage = !!document.getElementById('itemGrid');
   const isAdminPage = !!document.getElementById('adminPanel');
@@ -740,6 +842,32 @@ window.onload = function(){
   if(modalAdmLogin){
     modalAdmLogin.addEventListener('click',function(e){if(e.target===this)closeAdminLoginModal()});
   }
+=======
+  resetOrderInputsOnReload();
+  generateOrderNum();
+  hitungKembali();
+  renderTab();
+  syncDesktopToMobileForm(true);
+  renderCart();
+  hitungTotal();
+  hitungKembali();
+  bindCheckoutConfidenceWatcher();
+  updateCheckoutConfidence();
+  updateMobileBottomButtonState();
+  updateAdminAuthButton();
+  if(typeof resetAdminForm==='function')resetAdminForm();
+  if(typeof loadStockMapFromServer==='function'){
+    loadStockMapFromServer();
+  }
+  if(isAdminLoggedIn()){
+    showAdminPanel(true);
+    resetAdminForm();
+    loadOrdersFromSheet();
+  }else{
+    showAdminPanel(false);
+  }
+  document.getElementById('modalAdminLogin').addEventListener('click',function(e){if(e.target===this)closeAdminLoginModal()});
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   document.addEventListener('focusin',e=>{
     if(e.target && e.target.closest && e.target.closest('#cartSheet')){
       queueSyncMobileSheetViewport(0);
@@ -753,6 +881,10 @@ window.onload = function(){
       queueSyncMobileSheetViewport(300);
     }
   });
+<<<<<<< HEAD
+=======
+  positionDesktopFooter();
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 };
 
 function switchTab(tab, el){
@@ -761,6 +893,7 @@ function switchTab(tab, el){
   catalogShowAll=false;
   filterExpanded=false;
   document.querySelectorAll('.tab-btn[data-tab]').forEach(b=>b.classList.remove('active'));
+<<<<<<< HEAD
   if(el)el.classList.add('active');
 
   const ov=document.getElementById('orderView');
@@ -773,6 +906,15 @@ function switchTab(tab, el){
   if(mb)mb.style.display='flex';
   if(si)si.value='';
   if(cs)cs.classList.remove('show');
+=======
+  el.classList.add('active');
+
+  document.getElementById('orderView').style.display='block';
+  document.getElementById('katalogPage').style.display='none';
+  document.getElementById('mobBar').style.display='flex';
+  document.getElementById('searchInput').value='';
+  document.getElementById('clearSearch').classList.remove('show');
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   renderTab();
   positionDesktopFooter();
 }
@@ -911,6 +1053,7 @@ function clearSearch(){
   document.getElementById('clearSearch').classList.remove('show');
   applyFilter('');
 }
+<<<<<<< HEAD
 const CATEGORY_SEARCH_ALIASES = {
   'Carrier / Tas': 'tas keril ransel',
   'Hydropack / Daypack': 'tas hydropack daypack',
@@ -929,6 +1072,12 @@ function applyFilter(q){
   let filtered = allItems;
   if(activecat!=='Semua') filtered=filtered.filter(i=>i.cat===activecat);
   if(q && q.trim()) filtered=filtered.filter(i=>matchesSearchQuery(i, q));
+=======
+function applyFilter(q){
+  let filtered = allItems;
+  if(activecat!=='Semua') filtered=filtered.filter(i=>i.cat===activecat);
+  if(q) filtered=filtered.filter(i=>i.name.toLowerCase().includes(q)||(i.desc||''). toLowerCase().includes(q));
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   renderGrid(filtered);
 }
 
@@ -976,6 +1125,7 @@ function requestCartUiRefresh(){
   });
 }
 
+<<<<<<< HEAD
 const CATEGORY_THUMB_SVGS = {
   'Tenda': `<svg viewBox="0 0 160 120" class="item-thumb-svg" aria-hidden="true"><rect width="160" height="120" fill="#FFF1F2"/><path d="M24 96 L80 24 L136 96 Z" fill="#FECDD3" stroke="#C8102E" stroke-width="3" stroke-linejoin="round"/><path d="M80 24 L80 96 M60 96 L80 58 L100 96" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round"/><line x1="16" y1="96" x2="144" y2="96" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/></svg>`,
   'Carrier / Tas': `<svg viewBox="0 0 160 120" class="item-thumb-svg" aria-hidden="true"><rect width="160" height="120" fill="#FFF1F2"/><rect x="52" y="22" width="56" height="74" rx="13" fill="#FECDD3" stroke="#C8102E" stroke-width="3"/><path d="M62 22 V15 C62 12 98 12 98 15 V22" fill="none" stroke="#C8102E" stroke-width="3"/><rect x="61" y="45" width="38" height="22" rx="5" fill="#FFFFFF" stroke="#C8102E" stroke-width="2.2"/><line x1="52" y1="38" x2="108" y2="38" stroke="#C8102E" stroke-width="2.2"/></svg>`,
@@ -1009,31 +1159,47 @@ function renderGrid(items){
   if(!g)return;
   const searchEl = document.getElementById('searchInput');
   const rawQuery=(searchEl ? searchEl.value : '').trim();
+=======
+function renderGrid(items){
+  const g = document.getElementById('itemGrid');
+  const rawQuery=(document.getElementById('searchInput').value||'').trim();
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   let shownItems=items;
   if((activeTab==='catalog' || activeTab==='package') && !catalogShowAll && !rawQuery){
     shownItems=items.slice(0,getCatalogPreviewLimit());
   }
+<<<<<<< HEAD
   const countLabel = document.getElementById('catalogCountLabel');
   if(countLabel){
     countLabel.innerHTML = `Menampilkan <strong>${shownItems.length}</strong> dari <strong>${items.length}</strong> item siap sewa`;
   }
+=======
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   if(shownItems.length===0){
     g.innerHTML=`<div class="no-results"><i class="fas fa-magnifying-glass"></i>Tidak ditemukan</div>`;
     renderCatalogExpandAction(items.length,shownItems.length);
     return;
   }
   const isPkg=(activeTab==='package');
+<<<<<<< HEAD
   const isNoPhotoMode=document.body.classList.contains('mode-ringan-body') || !!document.getElementById('adminStoreSection');
+=======
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   g.innerHTML=shownItems.map((item,idx)=>{
     const inCart=cart.find(c=>c.id===item.id);
     const stockStatus=getStockStatusById(item.id);
     const unavailable=stockStatus!=='tersedia';
+<<<<<<< HEAD
     const stockTag=stockStatus==='habis'?'Habis':(stockStatus==='maintenance'?'Maintenance':'Ready');
     const stockCls=stockStatus==='tersedia'?'ready':stockStatus;
+=======
+    const stockTag=stockStatus==='habis'?'Habis':(stockStatus==='maintenance'?'Maintenance':'');
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
     const isFirstRender=!animatedItemIds.has(item.id);
     if(isFirstRender)animatedItemIds.add(item.id);
     const animClass=isFirstRender?' animate-in':'';
     const animDelay=isFirstRender?` style="animation-delay:${idx*0.02}s"`:'';
+<<<<<<< HEAD
     const ctaHtml = unavailable
       ? `<span class="item-cta-disabled">${stockTag}</span>`
       : inCart
@@ -1076,6 +1242,15 @@ function renderGrid(items){
           ${ctaHtml}
         </div>
       </div>
+=======
+    return `<div class="item-card${animClass}${inCart?' in-cart':''}${unavailable?' unavailable':''}" onclick="toggleItem('${item.id}')"${animDelay} data-id="${item.id}">
+      ${stockTag?`<span class="item-stock-tag ${stockStatus}">${stockTag}</span>`:''}
+      <div class="item-cat-badge">${item.cat}</div>
+      ${isPkg?'<span class="item-pkg-badge">PAKET</span>':''} 
+      <div class="item-name">${item.name}</div>
+      ${item.desc?`<div style="font-size:9.5px;color:var(--ink-4);line-height:1.4;margin-top:1px">${item.desc.substring(0,55)}${item.desc.length>55?'...':''}</div>`:''}
+      <div class="item-price">${fmt(item.price)}<span class="item-price-sub">/hari</span></div>
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
     </div>`;
   }).join('');
   renderCatalogExpandAction(items.length,shownItems.length);
@@ -1122,9 +1297,16 @@ function removeItem(id){
   saveOrderDraft();
 }
 function updateGridHighlight(){
+<<<<<<< HEAD
   if(document.getElementById('itemGrid')){
     applyFilter((document.getElementById('searchInput')?.value||'').toLowerCase());
   }
+=======
+  document.querySelectorAll('.item-card').forEach(card=>{
+    const id=card.dataset.id;
+    card.classList.toggle('in-cart',!!cart.find(c=>c.id===id));
+  });
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 }
 
 function renderCart(){
@@ -1146,10 +1328,15 @@ function renderCart(){
       <button class="ci-del" onclick="removeItem('${item.id}')"><i class="fas fa-trash-can"></i></button>
     </div>`).join('');
 
+<<<<<<< HEAD
   const cartListDEl=document.getElementById('cartListD');
   const cartListMEl=document.getElementById('cartListM');
   if(cartListDEl)cartListDEl.innerHTML=itemsHTML;
   if(cartListMEl)cartListMEl.innerHTML=cart.length===0?
+=======
+  document.getElementById('cartListD').innerHTML=itemsHTML;
+  document.getElementById('cartListM').innerHTML=cart.length===0?
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
     `<div class="cart-empty"><div class="cart-empty-icon"><i class="fas fa-tent"></i></div><p>Belum ada item</p><small>Pilih item dari katalog untuk mulai order</small></div>`:
     cart.map(item=>`
     <div class="cart-item" data-id="${item.id}">
@@ -1174,12 +1361,17 @@ function bumpBadge(){
 }
 
 function hitungTotal(){
+<<<<<<< HEAD
   const durEl=document.getElementById('durasiSewa');
   let dur=(durEl?parseInt(durEl.value,10):1)||1;
+=======
+  let dur=parseInt(document.getElementById('durasiSewa').value)||1;
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   if(dur<1)dur=1;
   let subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
   let total=subtotal*dur;
   const cnt=cart.reduce((s,i)=>s+i.qty,0);
+<<<<<<< HEAD
   const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.innerText=val};
   setTxt('cartBadgeD',cnt);
   setTxt('cartBadgeMob',cnt);
@@ -1196,20 +1388,44 @@ function hitungTotal(){
   document.querySelectorAll('.dur-chips .dc').forEach(chip=>{
     chip.classList.toggle('active',chip.textContent.trim()===`${dur}H`);
   });
+=======
+  document.getElementById('cartBadgeD').innerText=cnt;
+  document.getElementById('cartBadgeMob').innerText=cnt;
+  document.getElementById('subtotalD').innerText=fmt(subtotal);
+  const totalPerHariD=document.getElementById('totalPerHariD');
+  if(totalPerHariD)totalPerHariD.innerText=fmt(total);
+  document.getElementById('grandTotalD').innerText=fmt(total);
+  document.getElementById('grandTotalMob').innerText=fmt(total);
+  document.getElementById('grandTotalMSheet').innerText=fmt(total);
+  document.getElementById('subtotalM').innerText=fmt(subtotal);
+  document.getElementById('durInfoD').innerText=dur;
+  const totalPerHariM=document.getElementById('totalPerHariM');
+  if(totalPerHariM)totalPerHariM.innerText=fmt(total);
+  const durInfoM=document.getElementById('durInfoM');
+  if(durInfoM)durInfoM.innerText=dur;
+  const durMini=document.getElementById('durInfoMTotal');
+  if(durMini)durMini.innerText=dur;
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   positionDesktopFooter();
   updateCheckoutConfidence();
 }
 
 function hitungKembali(){
+<<<<<<< HEAD
   const tglEl=document.getElementById('tglPesan');
   const durEl=document.getElementById('durasiSewa');
   const tgl=tglEl?tglEl.value:'';
   let dur=(durEl?parseInt(durEl.value,10):1)||1;
+=======
+  const tgl=document.getElementById('tglPesan').value;
+  let dur=parseInt(document.getElementById('durasiSewa').value)||1;
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   if(dur<1)dur=1;
   if(tgl){
     const d=new Date(tgl+'T00:00:00');
     d.setDate(d.getDate()+dur);
     const str=fmtDateIndonesia(d);
+<<<<<<< HEAD
     const kd=document.getElementById('tglKembaliD');
     const km=document.getElementById('tglKembaliM');
     const pm=document.getElementById('tglPesanM');
@@ -1218,6 +1434,12 @@ function hitungKembali(){
     if(km)km.innerText=str;
     if(pm)pm.value=tgl;
     if(dm)dm.value=dur;
+=======
+    document.getElementById('tglKembaliD').innerText=str;
+    document.getElementById('tglKembaliM').innerText=str;
+    document.getElementById('tglPesanM').value=tgl;
+    document.getElementById('durasiM').value=dur;
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   }
 }
 function syncFromMobile(){
@@ -1225,7 +1447,10 @@ function syncFromMobile(){
   const durRaw=document.getElementById('durasiM').value;
   document.getElementById('tglPesan').value=tgl;
   if(String(durRaw).trim()===''){
+<<<<<<< HEAD
     hitungKembali();
+=======
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
     saveOrderDraft();
     return;
   }
@@ -1260,10 +1485,15 @@ function changeMobileDuration(delta){
   syncFromMobile();
 }
 function setDur(n){
+<<<<<<< HEAD
   const ds=document.getElementById('durasiSewa');
   const dm=document.getElementById('durasiM');
   if(ds)ds.value=n;
   if(dm)dm.value=n;
+=======
+  document.getElementById('durasiSewa').value=n;
+  document.getElementById('durasiM').value=n;
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   hitungTotal();hitungKembali();
   updateCheckoutConfidence();
   saveOrderDraft();
@@ -1292,12 +1522,18 @@ function handleMobileBottomAction(){
   openCartSheet();
 }
 function closeCartSheet(){
+<<<<<<< HEAD
   const sheet=document.getElementById('cartSheet');
   const ov=document.getElementById('sheetOv');
   if(!sheet && !ov)return;
   const wasOpen=isCartSheetOpen();
   if(sheet)sheet.classList.remove('open');
   if(ov)ov.classList.remove('open');
+=======
+  const wasOpen=isCartSheetOpen();
+  document.getElementById('cartSheet').classList.remove('open');
+  document.getElementById('sheetOv').classList.remove('open');
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   document.body.style.overflow='';
   if(wasOpen){
     syncMobileToDesktopForm();
@@ -1442,12 +1678,21 @@ function kirimWA(){
   window.open(`https://wa.me/${WA_NUMBER_INTERNATIONAL}?text=${encodeURIComponent(t)}`,'_blank');
 }
 
+<<<<<<< HEAD
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutupModal();closeCartSheet();if(typeof closeAdminLoginModal==='function')closeAdminLoginModal();if(typeof tutupKonfirmasiPesan==='function')tutupKonfirmasiPesan();if(typeof tutupOrderSuccess==='function')tutupOrderSuccess()}});
+=======
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){tutupModal();closeCartSheet();closeAdminLoginModal();if(typeof tutupKonfirmasiPesan==='function')tutupKonfirmasiPesan();if(typeof tutupOrderSuccess==='function')tutupOrderSuccess()}});
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 window.addEventListener('resize',()=>{
   queueSyncMobileSheetViewport(0);
   queueSyncMobileSheetViewport(120);
   updateFilterRowsState();
+<<<<<<< HEAD
   if(document.getElementById('itemGrid') && (activeTab==='catalog' || activeTab==='package') && !catalogShowAll){
     applyFilter((document.getElementById('searchInput')?.value||'').toLowerCase());
+=======
+  if((activeTab==='catalog' || activeTab==='package') && !catalogShowAll){
+    applyFilter((document.getElementById('searchInput').value||'').toLowerCase());
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   }
 });

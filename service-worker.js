@@ -1,11 +1,18 @@
+<<<<<<< HEAD
 const SW_VERSION = 'pkb-remake-v2';
+=======
+const SW_VERSION = 'pkb-admin-v4';
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 const STATIC_CACHE = `static-${SW_VERSION}`;
 
 const STATIC_ASSETS = [
   './',
   './index.html',
+<<<<<<< HEAD
   './mode-ringan.html',
   './admin.html',
+=======
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
   './style.css',
   './script.js',
   './admin.js',
@@ -35,7 +42,11 @@ function isGoogleAppsScriptRequest(url) {
 }
 function isCoreMutableAsset(url) {
   const p = url.pathname || '';
+<<<<<<< HEAD
   return p.endsWith('/index.html') || p.endsWith('/mode-ringan.html') || p.endsWith('/admin.html') || p.endsWith('/script.js') || p.endsWith('/admin.js') || p.endsWith('/style.css');
+=======
+  return p.endsWith('/index.html') || p.endsWith('/script.js') || p.endsWith('/admin.js') || p.endsWith('/style.css');
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 }
 
 self.addEventListener('fetch', (event) => {

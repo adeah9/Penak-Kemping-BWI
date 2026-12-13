@@ -48,14 +48,22 @@ const ORDER_COL = {
   CATATAN: 13
 };
 const STOCK_HEADERS = ['Item ID', 'Nama Item', 'Status', 'Updated At'];
+<<<<<<< HEAD
 const ORDER_STATUS_ALLOWED = ['Aktif', 'Selesai'];
+=======
+const ORDER_STATUS_ALLOWED = ['Baru', 'Diproses', 'Diambil', 'Selesai', 'Cancel'];
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 const STOCK_STATUS_ALLOWED = ['tersedia', 'habis', 'maintenance'];
 const ADMIN_USERNAME_PROP = 'ADMIN_USERNAME';
 const ADMIN_PASSWORD_PROP = 'ADMIN_PASSWORD';
 const ADMIN_TOKEN_PROP = 'ADMIN_TOKEN';
 const ADMIN_TOKEN_EXP_PROP = 'ADMIN_TOKEN_EXPIRES_AT';
 const ADMIN_TOKEN_TTL_SEC = 12 * 60 * 60;
+<<<<<<< HEAD
 const CUSTOMER_ORDER_PASSWORD = PropertiesService.getScriptProperties().getProperty('CUSTOMER_ORDER_PASSWORD') || '0909';
+=======
+const CUSTOMER_ORDER_PASSWORD = 'penakpole';
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 const DEBUG_LOG = false;
 const MONTHS_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const MONTH_TOKEN_MAP = {
@@ -77,6 +85,7 @@ function doGet(e) {
   return handleRequest_(e || {});
 }
 
+<<<<<<< HEAD
 const TELEGRAM_WEBHOOK_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbx3zlkYJ8hA22nhcLC_PSRWN1SlRgTk_7K_MTYSGH_0UQVB_X6Cago7CxxlMcqeURNQ/exec';
 
 function doPost(e) {
@@ -124,6 +133,12 @@ function setupTelegramWebhook_(url) {
   return { success: ok, message: ok ? ('Webhook aktif: ' + target) : ('Gagal set webhook: ' + desc) };
 }
 
+=======
+function doPost(e) {
+  return handleRequest_(e || {});
+}
+
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 function handleRequest_(e) {
   const callback = (e.parameter && e.parameter.callback) || '';
   try {
@@ -183,6 +198,7 @@ function handleRequest_(e) {
           (e.parameter && e.parameter.status) || ''
         );
         break;
+<<<<<<< HEAD
       case 'telegramtest':
         requireAuth_(e);
         result = { success: sendTelegram_('\u2705 Tes notifikasi Telegram dari <b>PenakKemping BWI</b> berhasil! Bot siap memberi tahu order baru.') };
@@ -193,6 +209,10 @@ function handleRequest_(e) {
         break;
       default:
         result = { success: false, message: 'Unknown action. Gunakan: login/logout/list/create/customercreate/update/delete/stockList/stockUpdate/telegramTest.' };
+=======
+      default:
+        result = { success: false, message: 'Unknown action. Gunakan: login/logout/list/create/customercreate/update/delete/stockList/stockUpdate.' };
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
     }
     return output_(result, callback);
   } catch (err) {
@@ -507,9 +527,13 @@ function logoutAdmin_(token) {
 function normalizeOrderStatus_(value) {
   const v = String(value || '').trim();
   if (ORDER_STATUS_ALLOWED.indexOf(v) >= 0) return v;
+<<<<<<< HEAD
   // Status lama (Baru/Diproses/Diambil/Cancel) dipetakan ke skema baru
   if (v.toLowerCase() === 'selesai') return 'Selesai';
   return 'Aktif';
+=======
+  return 'Baru';
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 }
 
 function normalizeStockStatus_(value) {
@@ -995,6 +1019,7 @@ function rowToOrder_(row, headerMap) {
   return obj;
 }
 
+<<<<<<< HEAD
 // ===== Notifikasi Telegram =====
 // Konfigurasi lewat Script Properties: TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID
 function getTelegramConfig_() {
@@ -1036,6 +1061,8 @@ function buildOrderNotify_(order, kode) {
   ].filter(Boolean).join('\n');
 }
 
+=======
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
 function createOrUpsertOrder_(order) {
   validateOrder_(order);
   const lock = LockService.getScriptLock();
@@ -1068,7 +1095,10 @@ function createOrUpsertOrder_(order) {
     const appendAt = Math.max(sh.getLastRow() + 1, 2);
     sh.getRange(appendAt, 1, 1, ORDER_HEADERS.length).setValues([row]);
     sortOrdersSheet_(sh);
+<<<<<<< HEAD
     sendTelegram_(buildOrderNotify_(order, orderCode));
+=======
+>>>>>>> 9adce5f012851fb7444e761f6cb18508216f6cf8
     return { success: true, duplicate: false, mode: 'created', message: 'Order ditambahkan.', row: appendAt, kodePesanan: orderCode, noPesanan: orderCode };
   } finally {
     lock.releaseLock();

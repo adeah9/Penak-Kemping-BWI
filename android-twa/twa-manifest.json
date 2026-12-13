@@ -1,0 +1,51 @@
+{
+  "packageId": "com.penakkemping.app",
+  "host": "penakkempingg.vercel.app",
+  "name": "PenakKemping",
+  "launcherName": "PenakKemping",
+  "display": "standalone",
+  "themeColor": "#C8102E",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#FFFFFF",
+  "enableNotifications": true,
+  "startUrl": "/index.html",
+  "iconUrl": "https://penakkempingg.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://penakkempingg.vercel.app/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "C:\\Users\\adeah\\OneDrive\\Documents\\PenakK\\android-twa\\android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "2",
+  "appVersionCode": 2,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://penakkempingg.vercel.app/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://penakkempingg.vercel.app/",
+  "minSdkVersion": 21,
+  "orientation": "portrait",
+  "fingerprints": [
+    {
+      "value": "B1:6C:F5:99:E9:CB:9C:81:CD:73:1F:32:D1:C7:1A:7E:09:D9:DF:E1:73:57:C9:C5:D4:1C:FA:07:55:2F:2A:C4"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "2"
+}

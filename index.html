@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sewa alat camping dan outdoor di Banyuwangi. Tenda, carrier, sleeping bag, dan 150+ item tersedia.">
+<meta property="og:title" content="Penak Kemping BWI - Rental Alat Outdoor Banyuwangi">
+<meta property="og:description" content="Sewa alat camping & piknik di Banyuwangi. 150+ item, harga terjangkau.">
+<meta property="og:image" content="https://penakkempingg.vercel.app/icons/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Penak Kemping BWI">
+<meta property="og:locale" content="id_ID">
+<title>PenakKemping - Penak Kemping BWI</title>
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PenakKemping">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <a class="logo" href="#">
+      <img class="logo-img" src="icons/icon-192.png" alt="Penak Kemping BWI">
+      <div class="logo-txt">
+        <div class="logo-main">Penak Kemping BWI</div>
+        <div class="logo-sub">Rental Alat Outdoor · Banyuwangi</div>
+      </div>
+    </a>
+    <div class="hdr-actions">
+      <a class="hdr-wa" href="https://www.instagram.com/penakkemping/" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-instagram"></i>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Siap Menemani Petualanganmu di Banyuwangi
+      </div>
+      <h1>Sewa Alat Camping &amp; Outdoor<br><span>Lebih Cepat &amp; Praktis</span></h1>
+      <p>Pilih alat dengan tampilan katalog yang jelas dan ringan, atur tanggal sewa, lalu kirim pesananmu dalam hitungan detik.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">150+</div><div class="stat-l">Item Ready</div></div>
+      <div class="stat"><div class="stat-n">30+</div><div class="stat-l">Paket Hemat</div></div>
+      <div class="stat"><div class="stat-n">24h</div><div class="stat-l">Fast Respon</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="tab-nav">
+    <div class="tab-segmented">
+      <button class="tab-btn active" data-tab="catalog" onclick="switchTab('catalog',this)">Item Satuan</button>
+      <button class="tab-btn" data-tab="package" onclick="switchTab('package',this)">Paket Hemat</button>
+    </div>
+    <button type="button" class="tab-btn tab-btn-katalog" id="btnMainKatalog" onclick="window.open('KATALOG.pdf','_blank','noopener')" title="Buka Katalog PDF">
+      <svg class="catalog-pdf-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M14 2.5H7.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7L14 2.5Z" fill="#fff" fill-opacity="0.16" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 2.5V7h4.5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="12" y="16.4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="5.2" font-weight="800" letter-spacing="0.3" fill="#fff">PDF</text>
+      </svg>
+      <span>Katalog PDF</span>
+    </button>
+  </div>
+
+  <!-- Catalog / Package view -->
+  <div id="orderView">
+    <div class="cat-layout">
+      <div class="cat-main-col">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Cari tenda, carrier, gorpcore, sepatu, atau paket..." oninput="filterItems()">
+          <button class="search-clear" id="clearSearch" onclick="clearSearch()" aria-label="Hapus pencarian"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cat-filter" id="catFilter"></div>
+        <div class="catalog-meta-strip" id="catalogMetaStrip">
+          <span id="catalogCountLabel">Menampilkan alat siap sewa</span>
+          <span class="catalog-light-pill"><span class="light-dot"></span> Mode Ringan</span>
+        </div>
+        <div class="item-grid" id="itemGrid"></div>
+        <div class="catalog-expand-wrap" id="catalogExpandWrap"></div>
+      </div>
+
+      <!-- Desktop Order Panel -->
+      <aside class="order-panel" id="desktopPanel">
+        <div class="panel-hdr">
+          <div>
+            <div class="panel-title">Pesanan Kamu</div>
+            <div class="panel-sub">Atur durasi &amp; data penyewa</div>
+          </div>
+          <span class="cart-badge" id="cartBadgeD">0</span>
+        </div>
+        <div class="customer-form">
+          <div id="orderNumD" style="display:none"></div>
+          <div class="date-row">
+            <div class="cf-field">
+              <div class="cf-label">Tgl Ambil</div>
+              <input type="date" class="cf-input" id="tglPesan" onchange="hitungTotal();hitungKembali()">
+            </div>
+            <div class="cf-field">
+              <div class="cf-label">Durasi</div>
+              <div style="position:relative">
+                <input type="number" class="cf-input" id="durasiSewa" value="1" min="1" max="365" oninput="hitungTotal();hitungKembali()" style="padding-right:38px">
+                <span style="position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:9px;font-weight:800;letter-spacing:0.06em;color:var(--red);pointer-events:none">HARI</span>
+              </div>
+            </div>
+          </div>
+          <div class="dur-chips">
+            <div class="dc" onclick="setDur(1)">1H</div>
+            <div class="dc" onclick="setDur(2)">2H</div>
+            <div class="dc" onclick="setDur(3)">3H</div>
+            <div class="dc" onclick="setDur(5)">5H</div>
+            <div class="dc" onclick="setDur(7)">7H</div>
+          </div>
+          <div class="ret-mini" id="retMini">
+            <i class="fas fa-calendar-check"></i>
+            <div class="ret-mini-txt">
+              <div class="ret-mini-lbl">Estimasi Kembali</div>
+              <div class="ret-mini-date" id="tglKembaliD">-</div>
+            </div>
+          </div>
+          <div class="cf-row" style="margin-top:10px">
+            <div class="cf-field cf-full">
+              <div class="cf-label">Nama Pemesan <span style="color:var(--red)">*</span></div>
+              <input type="text" class="cf-input" id="namaPemesan" placeholder="Nama lengkap">
+            </div>
+            <div class="cf-field">
+              <div class="cf-label">WhatsApp</div>
+              <input type="text" class="cf-input" id="waPemesan" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="cf-field">
+              <div class="cf-label">Jaminan</div>
+              <select class="cf-input" id="jaminanPemesan">
+                <option value="">Pilih jaminan</option>
+                <option value="KTP">KTP</option>
+                <option value="SIM">SIM</option>
+                <option value="Kartu Pelajar">Kartu Pelajar</option>
+                <option value="STNK">STNK</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="cf-field cf-full">
+              <div class="cf-label">Catatan</div>
+              <textarea class="cf-input" id="catatanPemesan" rows="2" placeholder="Contoh: ambil sore hari / request warna tenda"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="cart-list" id="cartListD">
+          <div class="cart-empty" id="cartEmptyD">
+            <div class="cart-empty-icon"><i class="fas fa-tent"></i></div>
+            <p>Keranjang kosong</p>
+            <small>Klik "+ Sewa" pada item untuk menambah</small>
+          </div>
+        </div>
+        <div class="panel-footer" id="panelFooterD">
+          <div class="sum-line"><span class="sum-line-k">Subtotal/hari</span><span class="sum-line-v" id="subtotalD">Rp 0</span></div>
+          <div class="sum-total-line">
+            <span class="sum-total-k">Total <span class="sum-total-mini">(x<span id="durInfoD">1</span> hari)</span></span>
+            <span class="sum-total-v" id="grandTotalD">Rp 0</span>
+          </div>
+          <button class="btn-order" id="btnOrderD" onclick="tampilRingkasan()">
+            <i class="fas fa-shopping-bag"></i> Buat Pesanan
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Katalog / Daftar Harga view -->
+  <div id="katalogPage">
+    <div class="katalog-wrap" id="katalogContent"></div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM BAR -->
+<div class="mob-bar" id="mobBar">
+  <div class="mob-total">
+    <div class="mob-total-lbl">Total - <span id="cartBadgeMob">0</span> item</div>
+    <div class="mob-total-amt" id="grandTotalMob">Rp 0</div>
+  </div>
+  <div class="mob-actions">
+    <button class="btn-mob" id="btnMobOrderMain" onclick="handleMobileBottomAction()">
+      <i class="fas fa-shopping-bag"></i> Lihat Keranjang
+    </button>
+  </div>
+</div>
+
+<!-- MOBILE CART SHEET -->
+<div class="cart-sheet-ov" id="sheetOv" onclick="closeCartSheet()"></div>
+<div class="cart-sheet" id="cartSheet">
+  <div class="cs-handle"></div>
+  <div class="cs-hdr">
+    <div class="cs-title">Pesanan Kamu</div>
+    <button class="cs-close" onclick="closeCartSheet()" aria-label="Tutup Pesanan"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cs-scroll">
+    <div class="cs-form">
+      <div id="orderNumM" style="display:none"></div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div class="cf-field">
+          <div class="cf-label">Nama Pemesan *</div>
+          <input type="text" class="cf-input" id="namaPesananM" placeholder="Nama lengkap">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="cf-field">
+            <div class="cf-label">WhatsApp</div>
+            <input type="text" class="cf-input" id="waPesananM" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="cf-field">
+            <div class="cf-label">Jaminan</div>
+            <select class="cf-input" id="jaminanPesananM">
+              <option value="">Pilih jaminan</option>
+              <option value="KTP">KTP</option>
+              <option value="SIM">SIM</option>
+              <option value="Kartu Pelajar">Kartu Pelajar</option>
+              <option value="STNK">STNK</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <div class="cf-field">
+          <div class="cf-label">Catatan</div>
+          <textarea class="cf-input" id="catatanPesananM" rows="2" placeholder="Contoh: ambil sore hari / request warna tenda"></textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="cf-field">
+            <div class="cf-label">Tgl Ambil</div>
+            <input type="date" class="cf-input" id="tglPesanM" onchange="syncFromMobile()">
+          </div>
+          <div class="cf-field">
+            <div class="cf-label">Durasi (Hari)</div>
+            <div class="durasi-mobile-wrap">
+              <button type="button" class="durasi-step" onclick="changeMobileDuration(-1)" aria-label="Kurangi durasi">
+                <i class="fas fa-minus"></i>
+              </button>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" class="cf-input durasi-mobile-input" id="durasiM" value="1" oninput="syncFromMobile(true)" onblur="normalizeMobileDuration()">
+              <button type="button" class="durasi-step" onclick="changeMobileDuration(1)" aria-label="Tambah durasi">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="ret-mini">
+          <i class="fas fa-calendar-check"></i>
+          <div class="ret-mini-txt">
+            <div class="ret-mini-lbl">Estimasi Kembali</div>
+            <div class="ret-mini-date" id="tglKembaliM">-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-body"><div id="cartListM"></div></div>
+  </div>
+  <div class="cs-footer">
+    <div class="sum-line"><span class="sum-line-k">Subtotal/hari</span><span class="sum-line-v" id="subtotalM">Rp 0</span></div>
+    <div class="sum-total-line">
+      <span class="sum-total-k">Total <span class="sum-total-mini">(x<span id="durInfoMTotal">1</span> hari)</span></span>
+      <span class="sum-total-v" id="grandTotalMSheet">Rp 0</span>
+    </div>
+    <div class="cs-action-row">
+      <button class="btn-order btn-order-full" id="btnOrderM" onclick="tampilRingkasan()">
+        <i class="fas fa-receipt"></i> Buat Pesanan
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RINGKASAN -->
+<div class="modal-ov" id="modalRingkasan">
+  <div class="modal">
+    <div class="rcpt-hdr">
+      <div class="rcpt-brand">
+        <img class="rcpt-logo-img" src="icons/icon-192.png" alt="Penak Kemping BWI">
+        <div>
+          <div class="rcpt-bn">Penak Kemping BWI</div>
+          <div class="rcpt-bs">Rental Alat Outdoor - Banyuwangi</div>
+        </div>
+      </div>
+      <div class="rcpt-meta">
+        <div>
+          <div class="rcpt-lbl">Ringkasan Pesanan</div>
+          <div class="rcpt-ttl">Invoice</div>
+          <div class="rcpt-order-num" id="rcptOrderCode"><span id="rcptKodePesanan">-</span></div>
+        </div>
+        <div class="rcpt-dt" id="rcptDate">-</div>
+      </div>
+    </div>
+    <div class="rcpt-body">
+      <div class="rcpt-info-grid">
+        <div class="rcpt-info-section">
+          <div class="ris-label">Pemesan</div>
+          <div class="ris-name" id="rcptNama">-</div>
+          <div class="ris-row"><i class="fab fa-whatsapp"></i><span>No. WA: <strong id="rcptWA">-</strong></span></div>
+          <div class="ris-row"><i class="fas fa-id-card"></i><span>Jaminan: <strong id="rcptJaminan">-</strong></span></div>
+          <div class="ris-row"><i class="fas fa-note-sticky"></i><span>Catatan: <strong id="rcptCatatan">-</strong></span></div>
+          <div class="ris-row"><i class="fas fa-location-dot"></i><span>Banyuwangi, Jawa Timur</span></div>
+        </div>
+        <div class="rcpt-info-section ris-period">
+          <div class="ris-label">Periode Sewa</div>
+          <div class="ris-row"><i class="fas fa-calendar"></i><span>Ambil: <strong id="rcptAmbil">-</strong></span></div>
+          <div class="ris-row"><i class="fas fa-calendar-check"></i><span>Kembali: <strong id="rcptKembali">-</strong></span></div>
+          <div class="ris-dur-pill"><i class="fas fa-clock"></i><span id="rcptDurasi">-</span> Hari</div>
+        </div>
+      </div>
+      <table class="rcpt-tbl">
+        <thead>
+          <tr>
+            <th>Nama Pesanan</th>
+            <th>Harga/hari</th>
+            <th>Jml</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="rcptTbody"></tbody>
+      </table>
+      <div class="rcpt-totals">
+        <div class="rt-row"><span class="rt-k">Subtotal/hari</span><span class="rt-v" id="rcptSubtotal">-</span></div>
+        <div class="rt-row total"><span class="rt-k">Total Semua <span class="rt-k-mini">(x<span id="rcptDurRow">1</span> hari)</span></span><span class="rt-v" id="rcptGrandTotal">-</span></div>
+      </div>
+    </div>
+    <div class="rcpt-footer">
+      <p>"Terima kasih - semoga petualanganmu menyenangkan!"</p>
+      <p style="margin-top:3px;font-size:9.5px">Perum GGM EF 19, Banyuwangi - WA 081333758178</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-act btn-close" onclick="tutupModal()"><i class="fas fa-times"></i> Tutup</button>
+      <button class="btn-act btn-pesan-act" id="btnPesanCustomer" onclick="bukaKonfirmasiPesan()"><i class="fas fa-paper-plane"></i> Pesan</button>
+      <button class="btn-act btn-wa-act" onclick="kirimWA()"><i class="fab fa-whatsapp"></i> Kirim WA</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL KONFIRMASI PESAN -->
+<div class="modal-ov" id="modalKonfirmasiPesan">
+  <div class="modal customer-confirm-modal" style="max-width:420px">
+    <div class="admin-modal-body">
+      <div class="admin-login-title">Konfirmasi Pesanan</div>
+      <div class="cf-field">
+        <div class="cf-label">Kode Verifikasi</div>
+        <input type="text" class="cf-input one-time-order-code" id="customerOrderPassword" name="customer_order_code" placeholder="Masukkan kode" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="numeric" data-lpignore="true" data-1p-ignore="true" data-form-type="other" onkeydown="if(event.key==='Enter')konfirmasiPesanCustomer()">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-act btn-close" onclick="tutupKonfirmasiPesan()"><i class="fas fa-times"></i> Batal</button>
+      <button class="btn-act btn-pesan-act" id="btnConfirmCustomerOrder" onclick="konfirmasiPesanCustomer()"><i class="fas fa-paper-plane"></i> Pesan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORDER SUCCESS -->
+<div class="modal-ov" id="modalOrderSuccess">
+  <div class="modal customer-success-modal" style="max-width:460px">
+    <div class="customer-success-body">
+      <div class="customer-success-icon"><i class="fas fa-check"></i></div>
+      <div class="customer-success-title">Pesanan Berhasil</div>
+      <div class="customer-success-subtitle">Pesanan sudah tersimpan dan menunggu konfirmasi admin.</div>
+      <div class="customer-success-code" id="customerSuccessCode">Kode Pesanan: -</div>
+      <div class="customer-success-detail" id="customerSuccessDetail"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-act btn-close" onclick="tutupOrderSuccess()"><i class="fas fa-times"></i> Tutup</button>
+      <button class="btn-act btn-wa-act" onclick="kirimWA();tutupOrderSuccess()"><i class="fab fa-whatsapp"></i> Kirim WA</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-circle-check"></i><span id="toastMsg">-</span></div>
+
+<script src="script.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

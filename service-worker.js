@@ -10,6 +10,7 @@ const STATIC_ASSETS = [
   './script.js',
   './admin.js',
   './manifest.json',
+  './images/items/aerostreet-high.jpeg',
   './images/items/paket-grill-komplit.jpeg',
   './KATALOG.pdf',
   './icons/icon-192.png',

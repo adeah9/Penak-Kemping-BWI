@@ -79,7 +79,7 @@ const ITEMS_SATUAN = [
   {id:'i069',name:'Nepa High',price:15000,cat:'Sepatu Gunung',desc:''},
   {id:'i070',name:'Spotec High / Low',price:15000,cat:'Sepatu Gunung',desc:''},
   {id:'i071',name:'Aero Low',price:15000,cat:'Sepatu Gunung',desc:''},
-  {id:'i072',name:'Aerostreet Low / High',price:15000,cat:'Sepatu Gunung',desc:''},
+  {id:'i072',name:'Aerostreet Low / High',price:15000,cat:'Sepatu Gunung',desc:'',img:'images/items/aerostreet-high.jpeg'},
   {id:'i073',name:'Ardiles Low',price:15000,cat:'Sepatu Gunung',desc:''},
   {id:'i074',name:'Lotto Low',price:15000,cat:'Sepatu Gunung',desc:''},
   {id:'i075',name:'Skechers Trail',price:15000,cat:'Sepatu Gunung',desc:''},

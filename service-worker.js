@@ -1,4 +1,4 @@
-﻿const SW_VERSION = 'pkb-remake-v2';
+﻿const SW_VERSION = 'pkb-remake-v3';
 const STATIC_CACHE = `static-${SW_VERSION}`;
 
 const STATIC_ASSETS = [
@@ -10,6 +10,7 @@ const STATIC_ASSETS = [
   './script.js',
   './admin.js',
   './manifest.json',
+  './images/items/paket-grill-komplit.jpeg',
   './KATALOG.pdf',
   './icons/icon-192.png',
   './icons/icon-512.png',

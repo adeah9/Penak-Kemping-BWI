@@ -242,6 +242,11 @@ function getManagedItems(){
 }
 function syncManagedItemsToRuntime(items){
   const normalized=(Array.isArray(items)?items:[]).map(normalizeManagedItem).filter(Boolean);
+  const bundledItems=new Map([...ITEMS_SATUAN,...ITEMS_PAKET].map(item=>[item.id,item]));
+  normalized.forEach(item=>{
+    const bundled=bundledItems.get(item.id);
+    if(bundled && !item.img && bundled.img)item.img=bundled.img;
+  });
   ITEMS_SATUAN.length=0;
   ITEMS_PAKET.length=0;
   normalized.forEach(item=>{

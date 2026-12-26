@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Detail destinasi wisata Banyuwangi & sekitarnya, cuaca live, tiket masuk, peta interaktif, dan rekomendasi paket sewa Penak Kemping BWI.">
+<meta name="theme-color" content="#070C0A">
+<title>Detail Destinasi — Penak Kemping BWI</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="destinasi.css">
+</head>
+<body class="dd-body">
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav-wrap" id="navWrap">
+  <nav class="nav glass" aria-label="Navigasi detail destinasi">
+    <a href="index.html#destinasi" class="dd-back-pill">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Kembali ke Destinasi</span>
+    </a>
+    <a href="index.html" class="brand dd-brand-center">
+      <img src="assets/icon-192.png" alt="Logo Penak Kemping BWI" class="brand-logo">
+      <div class="brand-txt">
+        <span class="brand-name">Penak Kemping</span>
+        <span class="brand-loc">BWI · DETAIL WISATA</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle mode terang/gelap" title="Mode Gelap / Terang">
+        <svg class="ic-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" id="navCartBtn" aria-label="Buka keranjang">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-badge" id="navCartCount">0</span>
+      </button>
+      <a href="#sewa" class="btn btn-amber nav-cta">
+        <span>Rekomendasi Sewa</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main id="ddMain">
+  <!-- ===== HERO ===== -->
+  <section class="dd-hero">
+    <img id="ddHeroImg" class="dd-hero-img" src="assets/dest-sukamade.jpg" alt="">
+    <div class="dd-hero-grad"></div>
+    <div class="container dd-hero-inner">
+      <div class="dd-hero-meta">
+        <span class="dd-cat-badge mono" id="ddCat">PANTAI &amp; PULAU</span>
+        <span class="dd-alt-badge mono" id="ddAlt">MERU BETIRI · 0 MDPL</span>
+        <span class="dd-status-badge" id="ddHeroStatus"><i class="st-dot"></i><span>Memuat status…</span></span>
+      </div>
+      <h1 class="dd-title" id="ddTitle">Memuat Destinasi…</h1>
+      <p class="dd-tagline" id="ddShort"></p>
+      <div class="dd-quick-stats">
+        <div class="dd-qstat">
+          <span class="mono">JARAK &amp; ESTIMASI</span>
+          <strong id="ddQuickAccess">—</strong>
+        </div>
+        <div class="dd-qstat">
+          <span class="mono">SUHU SAAT INI</span>
+          <strong id="ddQuickTemp">Memuat…</strong>
+        </div>
+        <div class="dd-qstat">
+          <span class="mono">TIKET MASUK</span>
+          <strong id="ddQuickTicket">—</strong>
+        </div>
+        <div class="dd-qstat-cta">
+          <a href="#sewa" class="btn btn-amber">
+            <span>Pilih Paket Sewa</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUICK JUMP BAR ===== -->
+  <div class="dd-jump-wrap">
+    <div class="container dd-jump">
+      <a href="#info">Informasi</a>
+      <a href="#tiket">Tiket &amp; Biaya</a>
+      <a href="#cuaca">Cuaca &amp; Jam</a>
+      <a href="#sewa">Paket Sewa</a>
+      <a href="#perlengkapan">Perlengkapan</a>
+      <a href="#galeri">Galeri &amp; Tips</a>
+    </div>
+  </div>
+
+  <!-- ===== 1. INFORMASI DESTINASI & PETA ===== -->
+  <section class="dd-section" id="info">
+    <div class="container">
+      <div class="dd-sec-head">
+        <span class="sec-eyebrow mono">01 — INFORMASI DESTINASI</span>
+        <h2 class="dd-sec-title">Mengenal <em id="ddTitleEm">destinasi</em></h2>
+      </div>
+      <div class="dd-info-grid">
+        <div class="dd-card dd-overview">
+          <h3>Tentang &amp; Daya Tarik Utama</h3>
+          <p class="dd-prose" id="ddDesc"></p>
+          <div class="dd-chips" id="ddHighlights"></div>
+          <div class="dd-history-box">
+            <span class="mono">SEJARAH &amp; CERITA</span>
+            <p id="ddHistory"></p>
+          </div>
+          <div class="dd-activity-wrap">
+            <span class="mono dd-sub-lbl">REKOMENDASI AKTIVITAS</span>
+            <ul class="dd-check-list" id="ddActivities"></ul>
+          </div>
+        </div>
+        <div class="dd-card dd-map-card">
+          <div class="dd-map-head">
+            <div>
+              <span class="mono dd-sub-lbl">LOKASI &amp; ALAMAT</span>
+              <p class="dd-address" id="ddAddress"></p>
+            </div>
+            <a id="ddMapLink" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+              <span>Buka Google Maps</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <div class="dd-map-frame">
+            <iframe id="ddMapIframe" title="Peta lokasi destinasi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div class="dd-route-grid">
+            <div><span class="mono">JARAK DARI KOTA BWI</span><strong id="ddDistance"></strong></div>
+            <div><span class="mono">ESTIMASI WAKTU</span><strong id="ddAccess"></strong></div>
+            <div><span class="mono">KOORDINAT</span><strong class="mono" id="ddCoords"></strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. TIKET & BIAYA ===== -->
+  <section class="dd-section dd-section-alt" id="tiket">
+    <div class="container">
+      <div class="dd-sec-head">
+        <span class="sec-eyebrow mono">02 — TIKET &amp; BIAYA</span>
+        <h2 class="dd-sec-title">Estimasi biaya <em>kunjungan</em></h2>
+      </div>
+      <div class="dd-ticket-grid" id="ddTicketGrid"></div>
+      <p class="dd-disclaimer">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>Seluruh harga tiket, parkir, dan biaya tambahan merupakan estimasi dan dapat berubah sewaktu-waktu mengikuti kebijakan pengelola resmi.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== 3. CUACA & JAM OPERASIONAL ===== -->
+  <section class="dd-section" id="cuaca">
+    <div class="container">
+      <div class="dd-sec-head">
+        <span class="sec-eyebrow mono">03 — CUACA &amp; JAM OPERASIONAL</span>
+        <h2 class="dd-sec-title">Kondisi <em>terkini</em> di lokasi</h2>
+      </div>
+      <div class="dd-weather-grid">
+        <div class="dd-card dd-weather-card">
+          <div class="dd-w-top">
+            <div>
+              <span class="live-tag"><i></i> LIVE · OPEN-METEO</span>
+              <div class="dd-w-temp-row">
+                <span class="dd-w-temp" id="ddWTemp">--°</span>
+                <div>
+                  <strong class="dd-w-cond" id="ddWCond">Memuat cuaca…</strong>
+                  <span class="dd-w-meta" id="ddWFeels">Mengambil data dari server Open-Meteo</span>
+                </div>
+              </div>
+            </div>
+            <span class="dd-w-updated mono" id="ddWUpdated">—</span>
+          </div>
+          <div class="dd-w-stats">
+            <div><span class="mono">KELEMBAPAN</span><strong id="ddWHum">—</strong></div>
+            <div><span class="mono">ANGIN</span><strong id="ddWWind">—</strong></div>
+            <div><span class="mono">PELUANG HUJAN</span><strong id="ddWRain">—</strong></div>
+            <div><span class="mono">TERBIT / TERBENAM</span><strong id="ddWSun">—</strong></div>
+          </div>
+          <div class="dd-hourly-wrap">
+            <span class="mono dd-sub-lbl">PRAKIRAAN BEBERAPA JAM KE DEPAN</span>
+            <div class="dd-hourly" id="ddHourly">
+              <div class="dd-hour-empty">Memuat prakiraan per jam…</div>
+            </div>
+          </div>
+        </div>
+        <div class="dd-card dd-hours-card">
+          <span class="mono dd-sub-lbl">JAM OPERASIONAL</span>
+          <div class="dd-open-pill" id="ddOpenPill"><i class="st-dot"></i><span id="ddOpenLabel">Memuat status…</span></div>
+          <div class="dd-hours-rows">
+            <div>
+              <span class="mono">JAM BUKA &amp; TUTUP</span>
+              <strong id="ddHoursText">—</strong>
+            </div>
+            <div>
+              <span class="mono">WAKTU TERBAIK BERKUNJUNG</span>
+              <strong id="ddBestTime">—</strong>
+            </div>
+            <div>
+              <span class="mono">WAKTU SAAT INI (WIB)</span>
+              <strong class="mono" id="ddNowWib">--:-- WIB</strong>
+            </div>
+          </div>
+          <p class="dd-hours-note" id="ddHoursNote">Status dihitung otomatis berdasarkan jam lokal WIB dan dapat berubah karena cuaca atau kebijakan pengelola.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. REKOMENDASI PAKET SEWA PENAK KEMPING ===== -->
+  <section class="dd-section dd-section-alt" id="sewa">
+    <div class="container">
+      <div class="dd-sec-head dd-sec-head-row">
+        <div>
+          <span class="sec-eyebrow mono">04 — REKOMENDASI SEWA PENAK KEMPING</span>
+          <h2 class="dd-sec-title">Siap berangkat tanpa <em>ribet</em></h2>
+          <p class="dd-sec-desc">Produk dan paket asli dari katalog Penak Kemping BWI yang paling cocok untuk destinasi ini.</p>
+        </div>
+        <div class="dd-gear-tabs" id="ddGearTabs" role="tablist">
+          <button class="dest-tab active" data-geartype="all">Semua</button>
+          <button class="dest-tab" data-geartype="paket">Paket</button>
+          <button class="dest-tab" data-geartype="satuan">Satuan</button>
+        </div>
+      </div>
+      <div class="dd-products" id="ddProducts"></div>
+    </div>
+  </section>
+
+  <!-- ===== 5. REKOMENDASI PERLENGKAPAN OTOMATIS ===== -->
+  <section class="dd-section" id="perlengkapan">
+    <div class="container">
+      <div class="dd-sec-head">
+        <span class="sec-eyebrow mono">05 — CHECKLIST PINTAR</span>
+        <h2 class="dd-sec-title">Perlengkapan sesuai <em>karakteristik</em></h2>
+        <p class="dd-sec-desc" id="ddProfileLabel"></p>
+      </div>
+      <div class="dd-auto-gear" id="ddAutoGear"></div>
+    </div>
+  </section>
+
+  <!-- ===== 6. GALERI & INFORMASI TAMBAHAN ===== -->
+  <section class="dd-section dd-section-alt" id="galeri">
+    <div class="container">
+      <div class="dd-sec-head">
+        <span class="sec-eyebrow mono">06 — GALERI &amp; PANDUAN</span>
+        <h2 class="dd-sec-title">Foto &amp; info <em>tambahan</em></h2>
+      </div>
+      <div class="dd-gallery" id="ddGallery"></div>
+      <div class="dd-guides-grid">
+        <div class="dd-card dd-guide-card">
+          <span class="mono dd-sub-lbl">TIPS BERKUNJUNG</span>
+          <ul class="dd-check-list" id="ddTips"></ul>
+        </div>
+        <div class="dd-card dd-guide-card">
+          <span class="mono dd-sub-lbl">BARANG YANG SEBAIKNYA DIBAWA</span>
+          <ul class="dd-check-list" id="ddBring"></ul>
+        </div>
+        <div class="dd-card dd-guide-card">
+          <span class="mono dd-sub-lbl">AKSES JALAN &amp; KONDISI MEDAN</span>
+          <p class="dd-prose" id="ddRoad"></p>
+        </div>
+        <div class="dd-card dd-guide-card dd-warn-card">
+          <span class="mono dd-sub-lbl">PERINGATAN &amp; ATURAN KHUSUS</span>
+          <ul class="dd-warn-list" id="ddWarnings"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DESTINASI LAINNYA ===== -->
+  <section class="dd-section">
+    <div class="container">
+      <div class="dd-sec-head dd-sec-head-row">
+        <div>
+          <span class="sec-eyebrow mono">JELAJAHI LAINNYA</span>
+          <h2 class="dd-sec-title">Destinasi <em>berikutnya</em></h2>
+        </div>
+        <a href="index.html#destinasi" class="btn btn-outline">← Semua 13 Destinasi</a>
+      </div>
+      <div class="dd-related" id="ddRelated"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icon-192.png" alt="Penak Kemping BWI" class="brand-logo">
+      <div>
+        <div class="brand-name">Penak Kemping BWI</div>
+        <div class="footer-tagline">Rental alat outdoor &amp; piknik — Banyuwangi, Jawa Timur.</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html#destinasi">Destinasi</a>
+      <a href="index.html#katalog">Katalog</a>
+      <a href="index.html#paket">Paket</a>
+      <a href="https://wa.me/6281333758178" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="footer-copy mono">© 2026 PENAK KEMPING BWI<br><span class="footer-credit">Data cuaca: Open-Meteo (CC BY 4.0) · Peta: Google Maps · Informasi tiket/jam adalah estimasi dan dapat berubah.</span></div>
+  </div>
+</footer>
+
+<!-- ===== PRODUCT DETAIL MODAL ===== -->
+<div class="dd-modal-ov" id="prodModalOv">
+  <div class="dd-modal glass-dark" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="dm-close" id="pmClose" aria-label="Tutup detail produk">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="dd-pm-media" id="pmMedia"></div>
+    <div class="dd-pm-body">
+      <span class="mono dd-sub-lbl" id="pmCat"></span>
+      <h3 id="pmTitle"></h3>
+      <div class="dd-pm-price"><strong id="pmPrice"></strong> <small id="pmDur"></small></div>
+      <p class="dd-prose" id="pmDesc"></p>
+      <div class="dd-pm-actions">
+        <button class="btn btn-amber btn-full" id="pmAdd">+ Sewa Sekarang</button>
+        <a id="pmWa" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-full">Tanya Admin via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FULLSCREEN LIGHTBOX ===== -->
+<div class="dd-lightbox" id="lightbox" aria-hidden="true">
+  <button class="dd-lb-close" id="lbClose" aria-label="Tutup galeri">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="dd-lb-nav dd-lb-prev" id="lbPrev" aria-label="Foto sebelumnya">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <figure class="dd-lb-fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption><span id="lbCap"></span> <b class="mono" id="lbCount"></b></figcaption>
+  </figure>
+  <button class="dd-lb-nav dd-lb-next" id="lbNext" aria-label="Foto berikutnya">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+</div>
+
+<!-- ===== FLOATING CART PILL ===== -->
+<div class="demo-cart glass-dark" id="demoCart">
+  <div class="dc-info">
+    <span class="mono">KERANJANG</span>
+    <strong id="dcCount">0 item · Rp 0</strong>
+  </div>
+  <button class="btn btn-amber btn-sm" id="dcBtn">Lihat Pesanan</button>
+</div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-ov" id="cartOv"></div>
+<aside class="cart-drawer glass-dark" id="cartDrawer" aria-label="Keranjang sewa">
+  <div class="cd-head">
+    <div>
+      <span class="mono">PESANAN KAMU</span>
+      <h3>Keranjang Sewa</h3>
+    </div>
+    <button class="icon-btn" id="cartClose" aria-label="Tutup keranjang">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="cd-body" id="cartItems"></div>
+  <div class="cd-empty" id="cartEmpty">
+    <div class="cd-empty-icon">
+      <svg viewBox="0 0 120 90" width="72" height="54" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M60 12 L10 78 H110 Z"/><path d="M60 12 V78 M42 78 L60 44 L78 78"/></svg>
+    </div>
+    <p>Keranjang masih kosong</p>
+    <small>Pilih paket atau alat di atas, lalu klik “Sewa Sekarang”.</small>
+  </div>
+  <div class="cd-foot">
+    <div class="cd-dates">
+      <label>
+        <span class="mono">TGL AMBIL</span>
+        <input type="date" id="cartDate">
+      </label>
+      <label>
+        <span class="mono">DURASI</span>
+        <div class="dur-step">
+          <button type="button" id="durMinus" aria-label="Kurangi durasi">−</button>
+          <input type="number" id="cartDur" value="1" min="1" max="30">
+          <button type="button" id="durPlus" aria-label="Tambah durasi">+</button>
+        </div>
+      </label>
+    </div>
+    <div class="cd-total">
+      <span>Total <small>(× <b id="cdDurLabel">1</b> hari)</small></span>
+      <strong id="cdTotal">Rp 0</strong>
+    </div>
+    <button class="btn btn-wa btn-full" id="cdCheckout">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+      <span>Kirim Pesanan via WhatsApp</span>
+    </button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"><span id="toastMsg">Ditambahkan</span></div>
+
+<script src="catalog-data.js"></script>
+<script src="destinations-data.js"></script>
+<script src="destinasi.js"></script>
+</body>
+</html>

@@ -813,16 +813,17 @@
 
   /* ---------- KATALOG PREVIEW DATA ---------- */
   const KATALOG = [
-    { name: 'Tenda 2 Layer 4-5P Tendaki Borneo', price: 45000, cat: 'Tenda', desc: 'Kapasitas 4–5 orang, double layer', emoji: '⛺', img: 'assets/camp-danau.jpg' },
-    { name: 'Tenda 2 Layer 2P Quechua MH100', price: 30000, cat: 'Tenda', desc: 'Kapasitas 2 orang, ringan & cepat pasang', emoji: '⛺', img: 'assets/camp-galunggung.jpg' },
-    { name: 'Carrier Toba 60L', price: 25000, cat: 'Carrier', desc: 'Keril Arei Toba 60L, nyaman untuk 3H2M', emoji: '🎒' },
-    { name: 'Carrier Horus 40L', price: 20000, cat: 'Carrier', desc: 'Zarventure Horus 40L untuk tektok', emoji: '🎒' },
-    { name: 'Sleeping Bag', price: 10000, cat: 'Camping', desc: 'Hangat untuk suhu gunung 5–10°C', emoji: '🛏️' },
-    { name: 'Kursi Lipat Glamping', price: 20000, cat: 'Camping', desc: 'Nyaman, kokoh, cocok untuk ngecamp santai', emoji: '🪑' },
+    { name: 'Tenda 2 Layer 4-5P Tendaki Borneo', price: 45000, cat: 'Tenda', desc: 'Kapasitas 4–5 orang, double layer', emoji: '⛺', img: '../Foto Item/01_Tenda_Flysheet/Tenda 2 Layer (4-5P) Tendaki Borneo Black 4-5 Orang.jpg' },
+    { name: 'Tenda 2 Layer 2P Quechua MH100', price: 30000, cat: 'Tenda', desc: 'Kapasitas 2 orang, ringan & cepat pasang', emoji: '⛺', img: '../Foto Item/01_Tenda_Flysheet/Tenda 2 Layer 2P Quechua MH100 - Tendaki 2P.jpg' },
+    { name: 'Carrier Toba 60L', price: 25000, cat: 'Carrier', desc: 'Keril Arei Toba 60L, nyaman untuk 3H2M', emoji: '🎒', img: '../Foto Item/02_Carrier/Carrier Toba 60L Keril Arei Toba 60L.jpg' },
+    { name: 'Carrier Toba 40L', price: 20000, cat: 'Carrier', desc: 'Keril Arei Toba 35+5L, pas untuk 2H1M', emoji: '🎒', img: '../Foto Item/02_Carrier/Carrier Toba 60L Keril Arei Toba 60L.jpg' },
+    { name: 'Carrier Horus 40L', price: 20000, cat: 'Carrier', desc: 'Zarventure Horus 40L untuk tektok', emoji: '🎒', img: '../Foto Item/02_Carrier/Carrier Horus 40L Keril Zarventure Horus 40L.jpg' },
+    { name: 'Sleeping Bag', price: 10000, cat: 'Camping', desc: 'Hangat untuk suhu gunung 5–10°C', emoji: '🛏️', img: '../Foto Item/12_Tidur_Cahaya_Safety/Sleeping Bag Polar Kantong Tidur Bahan Polar.jpg' },
+    { name: 'Kursi Lipat Glamping', price: 20000, cat: 'Camping', desc: 'Nyaman, kokoh, cocok untuk ngecamp santai', emoji: '🪑', img: '../Foto Item/14_Furnitur_Alat_Masak/Kursi Lipat Glamping Speeds Mancing - Piknik.jpg' },
     { name: 'Grill Komplit', price: 35000, cat: 'Masak', desc: 'Grill pan 34cm + kompor + gas + alat makan', emoji: '🍳', img: 'assets/paket-grill-komplit.jpeg' },
-    { name: 'Kompor Koper', price: 15000, cat: 'Masak', desc: 'Kompor portable koper untuk masak di tenda', emoji: '🔥' },
-    { name: 'Keranjang Besar', price: 15000, cat: 'Piknik', desc: 'Keranjang piknik rotan estetik', emoji: '🧺' },
-    { name: 'Alas Kanvas Polos', price: 15000, cat: 'Piknik', desc: 'Alas piknik kanvas tebal', emoji: '🧺' },
+    { name: 'Kompor Koper', price: 15000, cat: 'Masak', desc: 'Kompor portable koper untuk masak di tenda', emoji: '🔥', img: '../Foto Item/14_Furnitur_Alat_Masak/Kompor Koper Kompor Gas Koper.jpg' },
+    { name: 'Keranjang Besar', price: 15000, cat: 'Piknik', desc: 'Keranjang piknik rotan estetik', emoji: '🧺', img: '../Foto Item/16_Properti_Piknik/Keranjang Besar Keranjang Kotak Besar.jpg' },
+    { name: 'Alas Kanvas Polos', price: 15000, cat: 'Piknik', desc: 'Alas piknik kanvas tebal', emoji: '🧺', img: '../Foto Item/16_Properti_Piknik/Alas Kanvas Polos Alas Kain Kanvas Polos.jpg' },
     { name: 'Aerostreet High 43', price: 15000, cat: 'Sepatu', desc: 'Sepatu gunung high-cut ukuran 43', emoji: '🥾', img: 'assets/aerostreet-high.jpeg' },
     { name: 'Broadstone Low 37', price: 15000, cat: 'Sepatu', desc: 'Sepatu gunung low-cut ukuran 37', emoji: '🥾', img: 'assets/broadstone-low-37.jpeg' }
   ];
